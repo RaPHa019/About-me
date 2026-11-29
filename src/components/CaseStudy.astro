@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Divider from './Divider.astro';
+import Stripe from './Stripe.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { href, type Lang } from '../site';
+import { getProfile } from '../content';
+
+interface Props { entry: CollectionEntry<'projects'>; index: number }
+const { entry, index } = Astro.props;
+const p = entry.data;
+const lang = p.lang as Lang;
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const c = await getProfile(lang);
+const { Content } = await render(entry);
+---
+
+<Base
+  lang={lang}
+  title={`${p.name} — ${c.title}`}
+  description={p.blurb}
+  file={`projects/${p.project}.mdx`}
+  altHref={href(other, `/projects/${p.project}/`)}
+>
+  <section class="vb-case">
+    <a class="vb-case-back" href={`${href(lang, '/')}#work`}>{c.caseStudy.back}</a>
+
+    <div class="vb-case-head">
+      <div class="vb-section-no">§ 01 /{String(index + 1).padStart(3, '0')}</div>
+      <h1>{p.name}</h1>
+      <span class="vb-proj-year">{p.year} · {p.status}</span>
+    </div>
+    <div class="vb-proj-cat">
+      <span class="vb-tag">{p.category}</span>
+      <span class="vb-tag">{p.role}</span>
+    </div>
+
+    <div class="vb-case-grid">
+      <div class="vb-case-body">
+        <Content />
+      </div>
+
+      <aside class="vb-case-side">
+        <Stripe ratio="16 / 10" label={p.name.toLowerCase()} hue={p.hue} />
+        <div class="vb-card">
+          <div class="vb-card-head">
+            <span>{c.caseStudy.details}</span>
+            <span class="vb-card-dots">● ● ●</span>
+          </div>
+          <div class="vb-card-body">
+            <table class="vb-metrics">
+              <tbody>
+                {p.metrics.map((m) => (
+                  <tr>
+                    <td>{m.k}</td>
+                    <td class="vb-metric-dots"></td>
+                    <td class="vb-metric-v">{m.v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div class="vb-proj-stack">
+              {p.stack.map((s) => <span class="vb-chip">{s}</span>)}
+            </div>
+            {p.links.length > 0 && (
+              <div class="vb-case-links">
+                {p.links.map((l) => (
+                  <a class="vb-proj-link" href={l.href} target="_blank" rel="noopener">→ {l.label} ↗</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <Divider label={`/// EOF · ${p.project.toUpperCase()}.MDX`} />
+</Base>
