@@ -14,6 +14,11 @@ metrics:
   - { k: Platform, v: iOS }
   - { k: Status, v: Live }
   - { k: Stack, v: SwiftUI }
+icon: img/mycollections/icon.webp
+shots:
+  - { src: img/mycollections/01-colecoes.webp, alt: "Collections" }
+  - { src: img/mycollections/02-itens.webp, alt: "Items in a collection" }
+  - { src: img/mycollections/03-item.webp, alt: "Item details" }
 hue: 30
 links:
   - { label: App Store, href: "https://apps.apple.com/app/id6760866839" }
