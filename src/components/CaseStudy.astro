@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Divider from './Divider.astro';
-import Stripe from './Stripe.astro';
+import Phone from './Phone.astro';
 import { render, type CollectionEntry } from 'astro:content';
-import { href, type Lang } from '../site';
+import { href, asset, type Lang } from '../site';
 import { getProfile } from '../content';
 
 interface Props { entry: CollectionEntry<'projects'>; index: number }
@@ -13,13 +13,14 @@ const lang = p.lang as Lang;
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 const c = await getProfile(lang);
 const { Content } = await render(entry);
+const ext = p.stack.includes('SwiftUI') ? 'swift' : p.stack.includes('React Native') ? 'tsx' : 'kt';
 ---
 
 <Base
   lang={lang}
   title={`${p.name} — ${c.title}`}
   description={p.blurb}
-  file={`projects/${p.project}.mdx`}
+  file={`${p.name}.${ext}`}
   altHref={href(other, `/projects/${p.project}/`)}
 >
   <section class="vb-case">
@@ -35,13 +36,38 @@ const { Content } = await render(entry);
       <span class="vb-tag">{p.role}</span>
     </div>
 
+    {p.shots.length > 0 ? (
+      <figure class="vb-gallery" aria-label={c.ui.screens}>
+        <div class="vb-gallery-track">
+          {p.shots.map((s, i) => (
+            <div class="vb-gallery-item">
+              <Phone src={s.src} alt={s.alt} name={p.name} hue={p.hue} eager={i < 3} />
+              <span class="vb-gallery-cap">{String(i + 1).padStart(2, '0')} · {s.alt}</span>
+            </div>
+          ))}
+        </div>
+        <figcaption class="vb-gallery-note">{c.ui.demo}</figcaption>
+      </figure>
+    ) : (
+      <div class="vb-gallery vb-gallery-empty">
+        <Phone name={p.name} icon={p.icon} hue={p.hue} />
+      </div>
+    )}
+
     <div class="vb-case-grid">
       <div class="vb-case-body">
         <Content />
       </div>
 
       <aside class="vb-case-side">
-        <Stripe ratio="16 / 10" label={p.name.toLowerCase()} hue={p.hue} />
+        <div class="vb-case-app" style={`--hue:${p.hue}`}>
+          {p.icon ? <img class="vb-case-icon" src={asset(p.icon)} alt="" width="72" height="72" /> :
+            <span class="vb-case-icon vb-case-icon-letter" aria-hidden="true">{p.name.slice(0, 1)}</span>}
+          <div>
+            <div class="vb-case-app-name">{p.name}</div>
+            <div class="vb-case-app-status">{p.status}</div>
+          </div>
+        </div>
         <div class="vb-card">
           <div class="vb-card-head">
             <span>{c.caseStudy.details}</span>
@@ -75,5 +101,5 @@ const { Content } = await render(entry);
     </div>
   </section>
 
-  <Divider label={`/// EOF · ${p.project.toUpperCase()}.MDX`} />
+  <Divider label={`/// EOF · ${p.name.toUpperCase()}.${ext.toUpperCase()}`} />
 </Base>

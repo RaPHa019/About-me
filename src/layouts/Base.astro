@@ -6,7 +6,7 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
-  /** File shown in the status bar, e.g. portfolio.mdx */
+  /** File shown in the island of the status bar, e.g. Portfolio.kt */
   file: string;
   /** Same page in the other language */
   altHref: string;
@@ -14,6 +14,7 @@ interface Props {
 
 const { lang, title, description, file, altHref } = Astro.props;
 const otherLang: Lang = lang === 'en' ? 'pt' : 'en';
+const brewing = lang === 'pt' ? 'passando o café…' : 'brewing…';
 ---
 
 <!doctype html>
@@ -40,44 +41,98 @@ const otherLang: Lang = lang === 'en' ? 'pt' : 'en';
   </head>
   <body>
     <div class="vb-root">
-      <header class="vb-status">
-        <div class="vb-status-left">
-          <span class="vb-status-dot"></span>
-          <span class="vb-status-path">~/raphael-benzecry/<b>{file}</b></span>
+      <!-- A phone status bar: clock, island, signal and a cup of coffee for a battery. -->
+      <header class="sb">
+        <div class="sb-left">
+          <span class="sb-time" data-clock>--:--</span>
+          <span class="sb-carrier">RB·dev</span>
         </div>
-        <div class="vb-status-center">
-          <span>main</span>
-          <span class="vb-sep">·</span>
-          <span>READY</span>
+
+        <div class="sb-island" data-island data-brewing={brewing}>
+          <span class="sb-island-cam" aria-hidden="true"></span>
+          <span class="sb-island-text" data-island-text>{file}</span>
         </div>
-        <div class="vb-status-right">
-          <span data-clock>--:--:--</span>
-          <span class="vb-sep">·</span>
-          <span>BRT−03:00</span>
-          <a class="vb-status-btn" href={altHref} hreflang={otherLang} data-lang-switch>lang:{lang}</a>
-          <button class="vb-status-btn" type="button" data-theme-toggle>theme:dark</button>
+
+        <div class="sb-right">
+          <svg class="sb-signal" viewBox="0 0 18 12" aria-hidden="true">
+            <rect x="0" y="8" width="3" height="4" rx="1" />
+            <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+            <rect x="10" y="3" width="3" height="9" rx="1" />
+            <rect x="15" y="0" width="3" height="12" rx="1" />
+          </svg>
+          <span class="sb-coffee" data-coffee title="coffee" role="img" aria-label="coffee level">
+            <svg viewBox="0 0 26 18" aria-hidden="true">
+              <defs>
+                <clipPath id="cup-inside"><path d="M3 4h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" /></clipPath>
+              </defs>
+              <rect class="sb-coffee-fill" data-coffee-fill clip-path="url(#cup-inside)" x="3" y="6" width="14" height="10" />
+              <path class="sb-coffee-cup" d="M3 4h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+              <path class="sb-coffee-cup" d="M17 6.5h2a2.5 2.5 0 0 1 0 5h-2" />
+              <path class="sb-coffee-steam" d="M8 2.5c-.8-.8.8-1.2 0-2M12 2.5c-.8-.8.8-1.2 0-2" />
+            </svg>
+            <span data-coffee-pct>60%</span>
+          </span>
+          <a class="sb-btn" href={altHref} hreflang={otherLang} aria-label={lang === 'pt' ? 'Read in English' : 'Ler em português'}>
+            {otherLang.toUpperCase()}
+          </a>
+          <button class="sb-btn" type="button" data-theme-toggle aria-label="Toggle theme">☾</button>
         </div>
       </header>
-
-      <div class="vb-rule"></div>
 
       <slot />
     </div>
 
     <script>
       const pad = (n: number) => String(n).padStart(2, '0');
+
+      // Clock, and the coffee that runs out over the day: full at 7:00, nearly empty by 23:00.
       const clock = document.querySelector<HTMLElement>('[data-clock]');
+      const fill = document.querySelector<SVGRectElement>('[data-coffee-fill]');
+      const pct = document.querySelector<HTMLElement>('[data-coffee-pct]');
+      const coffee = document.querySelector<HTMLElement>('[data-coffee]');
       const tick = () => {
         const d = new Date();
-        if (clock) clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        if (clock) clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        const h = d.getHours() + d.getMinutes() / 60;
+        const level = h < 7 ? 0.05 : Math.max(0.05, 1 - (h - 7) / 16);
+        const p = Math.round(level * 100);
+        if (pct) pct.textContent = `${p}%`;
+        if (coffee) {
+          coffee.setAttribute('aria-label', `coffee level ${p}%`);
+          coffee.classList.toggle('low', level <= 0.2);
+        }
+        if (fill) {
+          const height = 12 * level;
+          fill.setAttribute('y', String(16 - height));
+          fill.setAttribute('height', String(height));
+        }
       };
       tick();
-      setInterval(tick, 1000);
+      setInterval(tick, 15000);
+
+      // The island says "brewing…" while the next page loads.
+      const island = document.querySelector<HTMLElement>('[data-island]');
+      const islandText = document.querySelector<HTMLElement>('[data-island-text]');
+      const idle = islandText?.textContent ?? '';
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element | null)?.closest?.('a');
+        if (!a || !island || !islandText) return;
+        if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        const url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+        island.classList.add('busy');
+        islandText.textContent = island.dataset.brewing ?? 'brewing…';
+      });
+      // Coming back from the bfcache must not leave it brewing.
+      window.addEventListener('pageshow', () => {
+        island?.classList.remove('busy');
+        if (islandText) islandText.textContent = idle;
+      });
 
       const root = document.documentElement;
       const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
       const paint = () => {
-        if (toggle) toggle.textContent = `theme:${root.dataset.theme === 'light' ? 'light' : 'dark'}`;
+        if (toggle) toggle.textContent = root.dataset.theme === 'light' ? '☀' : '☾';
       };
       paint();
       toggle?.addEventListener('click', () => {

@@ -14,6 +14,14 @@ metrics:
   - { k: Platforms, v: iOS · Android }
   - { k: Distribution, v: App Store }
   - { k: Architecture, v: KMP }
+icon: img/waikru/icon.webp
+shots:
+  - { src: img/waikru/01-aulas.webp, alt: "Classes this week" }
+  - { src: img/waikru/02-registrar-aula.webp, alt: "Logging a class" }
+  - { src: img/waikru/03-alunos.webp, alt: "Students" }
+  - { src: img/waikru/04-caixa.webp, alt: "Cash summary" }
+  - { src: img/waikru/05-inicio-aluno.webp, alt: "Student home: weekly goal" }
+  - { src: img/waikru/06-card-de-treino.webp, alt: "Training card to share" }
 hue: 12
 links:
   - { label: App Store, href: "https://apps.apple.com/app/id6760953290" }

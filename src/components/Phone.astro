@@ -1,0 +1,29 @@
+---
+import { asset } from '../site';
+
+// A phone frame drawn in CSS. With `src` it shows a real screen; without, a tile with the
+// app icon (or the first letter) and the name, so a project is never an empty box.
+interface Props {
+  src?: string;
+  alt?: string;
+  name: string;
+  icon?: string;
+  hue?: number;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt = '', name, icon, hue = 30, eager = false, class: cls } = Astro.props;
+---
+<div class:list={['ph', cls]} style={`--hue:${hue}`}>
+  <div class="ph-island"></div>
+  {src ? (
+    <img class="ph-screen" src={asset(src)} alt={alt} width="720" height="1560"
+      loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <div class="ph-tile">
+      {icon ? <img class="ph-icon" src={asset(icon)} alt="" width="256" height="256" /> :
+        <span class="ph-icon ph-icon-letter" aria-hidden="true">{name.slice(0, 1)}</span>}
+      <span class="ph-name">{name}</span>
+    </div>
+  )}
+</div>

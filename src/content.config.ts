@@ -23,6 +23,10 @@ const projects = defineCollection({
     blurb: z.string(),
     metrics: z.array(z.object({ k: z.string(), v: z.string() })),
     hue: z.number(),
+    /** App icon in public/, e.g. img/waikru/icon.webp. Without it the cover draws a CSS tile. */
+    icon: z.string().optional(),
+    /** Real screens in public/, first one is the card cover. */
+    shots: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
   }),
 });
@@ -53,7 +57,7 @@ const profile = defineCollection({
     jsonRole: z.string(),
     sections: z.object({
       work: z.string(), about: z.string(), experience: z.string(),
-      education: z.string(), languages: z.string(), contact: z.string(),
+      education: z.string(), languages: z.string(), contact: z.string(), now: z.string(),
     }),
     aboutLead: z.string(),
     aboutParagraphs: z.array(z.string()),
@@ -62,8 +66,16 @@ const profile = defineCollection({
     skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
     education: z.array(z.object({ school: z.string(), degree: z.string(), period: z.string(), location: z.string() })),
     languages: z.array(z.object({ lang: z.string(), level: z.string(), dots: z.number().min(0).max(5) })),
+    now: z.object({
+      title: z.string(),
+      updated: z.string(),
+      updatedLabel: z.string(),
+      items: z.array(z.object({ k: z.string(), v: z.string(), href: z.string().optional() })),
+    }),
     contactBlurb: z.string(),
+    contactHello: z.string(),
     footer: z.string(),
+    ui: z.object({ open: z.string(), more: z.string(), screens: z.string(), demo: z.string() }),
     caseStudy: z.object({ back: z.string(), details: z.string(), stack: z.string(), links: z.string() }),
   }),
 });

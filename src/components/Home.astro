@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Divider from './Divider.astro';
-import Stripe from './Stripe.astro';
+import Phone from './Phone.astro';
 import { SITE, href, asset, type Lang } from '../site';
 import { getProfile, getProjects, getExperience, buildInfo } from '../content';
 
@@ -13,24 +13,23 @@ const c = await getProfile(lang);
 const projects = await getProjects(lang);
 const experience = await getExperience();
 const build = buildInfo();
-const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label}", "github": "${SITE.github.label}" }`;
+const stack = ['Kotlin', 'Swift', 'React Native', 'KMP'];
+const domains = ['fintech', 'logistics', 'high-scale'];
+const q = (s: string) => `"${s}"`;
 ---
 
-<Base lang={lang} title={c.title} description={c.description} file="portfolio.mdx" altHref={href(other, '/')}>
+<Base lang={lang} title={c.title} description={c.description} file="Portfolio.kt" altHref={href(other, '/')}>
   <section class="vb-hero">
     <div class="vb-hero-left">
-      <pre class="vb-prompt">{'> whoami'}</pre>
+      <pre class="vb-prompt">{'// hello, world'}</pre>
       <h1 class="vb-name">
         <span>Raphael</span>
-        <span>Benzecry</span>
-        <span class="vb-name-caret">_</span>
+        <span>Benzecry<span class="vb-name-caret" aria-hidden="true">_</span></span>
       </h1>
-      <div class="vb-role">
-        <span class="vb-role-bracket">[</span>
-        <span>mobile_engineer</span>
-        <span class="vb-comma">,</span>
-        <span>tech_lead</span>
-        <span class="vb-role-bracket">]</span>
+      <div class="vb-role" aria-label="Mobile developer, Android and iOS">
+        <span class="vb-role-tag">&lt;MobileDeveloper</span>
+        <span class="vb-role-attr">platforms</span>=<span class="vb-role-str">{'{["android", "ios"]}'}</span>
+        <span class="vb-role-tag">/&gt;</span>
       </div>
       <p class="vb-tagline">{c.tagline}</p>
       <div class="vb-meta-line">
@@ -41,38 +40,47 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
 
       <div class="vb-hero-actions">
         <a class="vb-btn vb-btn-primary" href="#contact">
-          <span>./contact</span>
+          <span>sayHello()</span>
           <span class="vb-key">↵</span>
         </a>
         <a class="vb-btn" href="#work">
-          <span>ls ./{c.nav.projects}</span>
+          <span>{c.nav.projects}.forEach(::open)</span>
           <span class="vb-key">↓</span>
         </a>
       </div>
     </div>
 
     <aside class="vb-hero-right">
-      <div class="vb-card">
-        <div class="vb-card-head">
-          <span>profile.json</span>
+      <div class="vb-card vb-code" data-tabs>
+        <div class="vb-card-head vb-tabs" role="tablist">
+          <button type="button" role="tab" class="vb-tab on" aria-selected="true" data-tab="kt">Raphael.kt</button>
+          <button type="button" role="tab" class="vb-tab" aria-selected="false" data-tab="swift">Raphael.swift</button>
           <span class="vb-card-dots">● ● ●</span>
         </div>
-        <div class="vb-card-body vb-json">
-          <div><span class="vb-k">"name"</span>: <span class="vb-s">"{SITE.name}"</span>,</div>
-          <div><span class="vb-k">"role"</span>: <span class="vb-s">"{c.jsonRole}"</span>,</div>
-          <div><span class="vb-k">"location"</span>: <span class="vb-s">"{c.city}"</span>,</div>
-          <div><span class="vb-k">"yoe"</span>: <span class="vb-n">6</span>,</div>
-          <div><span class="vb-k">"domains"</span>: [</div>
-          <div class="vb-ind"><span class="vb-s">"fintech"</span>, <span class="vb-s">"logistics"</span>, <span class="vb-s">"high-scale"</span></div>
-          <div>],</div>
-          <div><span class="vb-k">"stack"</span>: [<span class="vb-s">"React Native"</span>, <span class="vb-s">"SwiftUI"</span>, <span class="vb-s">"KMP"</span>],</div>
-          <div><span class="vb-k">"available"</span>: <span class="vb-b">true</span></div>
+        <div class="vb-card-body vb-json" data-panel="kt">
+          <div><span class="vb-kw">data class</span> <span class="vb-ty">Raphael</span>(</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">role</span>: <span class="vb-ty">String</span> = <span class="vb-s">{q(c.jsonRole)}</span>,</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">location</span>: <span class="vb-ty">String</span> = <span class="vb-s">"Campinas, BR"</span>,</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">yearsInMobile</span>: <span class="vb-ty">Int</span> = <span class="vb-n">6</span>,</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">stack</span> = listOf({stack.map((s, i) => <Fragment><span class="vb-s">{q(s)}</span>{i < stack.length - 1 ? ', ' : ''}</Fragment>)}),</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">domains</span> = listOf({domains.map((s, i) => <Fragment><span class="vb-s">{q(s)}</span>{i < domains.length - 1 ? ', ' : ''}</Fragment>)}),</div>
+          <div class="vb-ind"><span class="vb-kw">val</span> <span class="vb-k">openToRemote</span>: <span class="vb-ty">Boolean</span> = <span class="vb-b">true</span>,</div>
+          <div>)</div>
+        </div>
+        <div class="vb-card-body vb-json" data-panel="swift" hidden>
+          <div><span class="vb-kw">struct</span> <span class="vb-ty">Raphael</span> {'{'}</div>
+          <div class="vb-ind"><span class="vb-kw">let</span> <span class="vb-k">role</span> = <span class="vb-s">{q(c.jsonRole)}</span></div>
+          <div class="vb-ind"><span class="vb-kw">let</span> <span class="vb-k">location</span> = <span class="vb-s">"Campinas, BR"</span></div>
+          <div class="vb-ind"><span class="vb-kw">let</span> <span class="vb-k">yearsInMobile</span> = <span class="vb-n">6</span></div>
+          <div class="vb-ind"><span class="vb-kw">let</span> <span class="vb-k">stack</span> = [{stack.map((s, i) => <Fragment><span class="vb-s">{q(s)}</span>{i < stack.length - 1 ? ', ' : ''}</Fragment>)}]</div>
+          <div class="vb-ind"><span class="vb-kw">let</span> <span class="vb-k">domains</span> = [{domains.map((s, i) => <Fragment><span class="vb-s">{q(s)}</span>{i < domains.length - 1 ? ', ' : ''}</Fragment>)}]</div>
+          <div class="vb-ind"><span class="vb-kw">var</span> <span class="vb-k">openToRemote</span> = <span class="vb-b">true</span></div>
+          <div>{'}'}</div>
         </div>
       </div>
 
       <div class="vb-portrait">
-        <img class="vb-profile-img" src={asset(SITE.photo)} alt={SITE.name}
-          style="aspect-ratio:1 / 1; width:100%; object-fit:cover; object-position:center top; border:1px solid var(--rule);" />
+        <img class="vb-profile-img" src={asset(SITE.photo)} alt={SITE.name} width="460" height="460" />
         <div class="vb-portrait-tags">
           <span>#available</span>
           <span>#remote-friendly</span>
@@ -80,6 +88,34 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
         </div>
       </div>
     </aside>
+  </section>
+
+  <section id="now" class="vb-now">
+    <div class="vb-section-head">
+      <div class="vb-section-no">§ 00</div>
+      <h2>{c.sections.now}</h2>
+      <span class="vb-now-date">{c.now.updatedLabel} <time datetime={c.now.updated}>{c.now.updated}</time></span>
+    </div>
+    <p class="vb-now-title">{c.now.title}</p>
+    <div class="vb-now-grid">
+      {c.now.items.map((it) => {
+        const body = (
+          <Fragment>
+            <span class="vb-now-k">{it.k}</span>
+            <span class="vb-now-v">{it.v}</span>
+          </Fragment>
+        );
+        return it.href ? (
+          <a class="vb-now-item vb-now-link" href={href(lang, it.href)}>{body}<span class="vb-now-go">→</span></a>
+        ) : (
+          <div class="vb-now-item">{body}</div>
+        );
+      })}
+      <div class="vb-now-item vb-now-cups">
+        <span class="vb-now-k">cups_today</span>
+        <span class="vb-now-v"><b data-cups>{lang === 'pt' ? 'passando…' : 'brewing…'}</b> <span class="vb-now-cups-glyphs" data-cups-glyphs aria-hidden="true"></span></span>
+      </div>
+    </div>
   </section>
 
   <Divider label={`/// SELECTED.WORK · ${projects.length} ITEMS`} />
@@ -98,18 +134,25 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
     <div class="vb-work-grid">
       {projects.map(({ data: p }, i) => {
         const detail = href(lang, `/projects/${p.project}/`);
+        const [first, second] = p.shots;
         return (
           <article class="vb-proj" data-filters={p.filters.join(' ')}>
             <div class="vb-proj-num">/{String(i + 1).padStart(3, '0')}</div>
-            <a class="vb-proj-cover" href={detail} tabindex="-1" aria-hidden="true">
-              <Stripe ratio="16 / 10" label={p.name.toLowerCase()} hue={p.hue} />
-              <div class="vb-proj-overlay">
-                <div class="vb-proj-overlay-text">$ open {p.project}.app</div>
+            <div class="vb-proj-cover" style={`--hue:${p.hue}`}>
+              <Phone src={first?.src} alt={first?.alt} name={p.name} icon={p.icon} hue={p.hue} class="ph-front" />
+              {second ? (
+                <Phone src={second.src} alt={second.alt} name={p.name} hue={p.hue} class="ph-back" />
+              ) : (
+                <Phone name={p.name} icon={p.icon} hue={p.hue} class="ph-back" />
+              )}
+              <div class="vb-proj-badge">
+                {p.icon ? <img src={asset(p.icon)} alt="" width="28" height="28" /> : <span class="vb-proj-badge-letter">{p.name.slice(0, 1)}</span>}
+                <span>{p.status}</span>
               </div>
-            </a>
+            </div>
             <div class="vb-proj-info">
               <div class="vb-proj-titlerow">
-                <h3>{p.name}</h3>
+                <h3><a class="vb-proj-stretch" href={detail}>{p.name}</a></h3>
                 <span class="vb-proj-year">{p.year}</span>
               </div>
               <div class="vb-proj-cat">
@@ -131,7 +174,7 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
                   ))}
                 </tbody>
               </table>
-              <a class="vb-proj-link" href={detail}>→ read_case_study()</a>
+              <span class="vb-proj-link" aria-hidden="true">→ {c.ui.open} {p.project}.app · {p.shots.length} {c.ui.screens.toLowerCase()}</span>
             </div>
           </article>
         );
@@ -152,10 +195,14 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
         {c.aboutParagraphs.map((t) => <p>{t}</p>)}
       </div>
       <div class="vb-about-side">
-        <img class="vb-profile-img" src={asset(SITE.photo)} alt={SITE.name} loading="lazy"
-          style="aspect-ratio:3 / 4; width:100%; object-fit:cover; object-position:center top; border:1px solid var(--rule);" />
-        <div class="vb-about-facts">
-          {c.facts.map((f) => <div><span>{f.k}</span><span>{f.v}</span></div>)}
+        <div class="vb-card">
+          <div class="vb-card-head">
+            <span>Facts.kt</span>
+            <span class="vb-card-dots">● ● ●</span>
+          </div>
+          <div class="vb-about-facts">
+            {c.facts.map((f) => <div><span>{f.k}</span><span>{f.v}</span></div>)}
+          </div>
         </div>
       </div>
     </div>
@@ -186,21 +233,31 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
       <h2>{c.sections.experience}</h2>
     </div>
     <div class="vb-exp-grid">
-      {experience.map(({ data: e }) => (
-        <div class="vb-exp-row">
-          <div class="vb-exp-period">
-            <span class="vb-exp-bar">│</span>
-            <span>{e.period[lang]}</span>
-          </div>
-          <div class="vb-exp-co">
-            <h4>{e.company}</h4>
-            <div class="vb-exp-role">{e.role[lang]} · {e.location}</div>
-          </div>
-          <ul class="vb-exp-bullets">
-            {e.bullets[lang].map((b) => <li><span class="vb-exp-glyph">▸</span>{b}</li>)}
-          </ul>
-        </div>
-      ))}
+      {experience.map(({ data: e }, i) => {
+        const [lead, ...rest] = e.bullets[lang];
+        return (
+          <details class="vb-exp-row" open={i === 0}>
+            <summary class="vb-exp-sum">
+              <div class="vb-exp-period">
+                <span class="vb-exp-bar">│</span>
+                <span>{e.period[lang]}</span>
+              </div>
+              <div class="vb-exp-co">
+                <h4>{e.company}</h4>
+                <div class="vb-exp-role">{e.role[lang]} · {e.location}</div>
+              </div>
+              <div class="vb-exp-lead">
+                <span class="vb-exp-glyph">▸</span>
+                <span>{lead}</span>
+                {rest.length > 0 && <span class="vb-exp-more">+{rest.length} {c.ui.more}</span>}
+              </div>
+            </summary>
+            <ul class="vb-exp-bullets">
+              {rest.map((b) => <li><span class="vb-exp-glyph">▸</span>{b}</li>)}
+            </ul>
+          </details>
+        );
+      })}
     </div>
   </section>
 
@@ -251,7 +308,7 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
     </div>
   </section>
 
-  <Divider label="/// CONTACT.SH" />
+  <Divider label="/// CONTACT" />
 
   <section id="contact" class="vb-contact">
     <div class="vb-section-head">
@@ -259,19 +316,20 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
       <h2>{c.sections.contact}</h2>
     </div>
 
-    <div class="vb-terminal">
-      <div class="vb-term-head">
-        <span class="vb-card-dots">● ● ●</span>
-        <span>raphael@portfolio: ~ — zsh — 80×24</span>
-        <span></span>
+    <div class="vb-contact-wrap">
+    <div class="vb-chat">
+      <div class="vb-chat-head">
+        <img src={asset(SITE.photo)} alt="" width="36" height="36" loading="lazy" />
+        <div>
+          <div class="vb-chat-name">{SITE.name}</div>
+          <div class="vb-chat-status">● online</div>
+        </div>
       </div>
-      <div class="vb-term-body">
-        <div><span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ cat /etc/contacts</div>
-        <div class="vb-term-out">{contacts}</div>
-        <div><span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ echo $STATUS</div>
-        <div class="vb-term-out">{c.contactBlurb}</div>
-        <div class="vb-term-line">
-          <span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ <span class="vb-term-cursor">▮</span>
+      <div class="vb-chat-body">
+        <div class="vb-bubble vb-bubble-in">{c.contactHello}</div>
+        <div class="vb-bubble vb-bubble-in">{c.contactBlurb}</div>
+        <div class="vb-bubble vb-bubble-out">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </div>
     </div>
@@ -293,17 +351,17 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
         <div class="vb-cc-arrow">↗</div>
       </a>
     </div>
+    </div>
 
     <footer class="vb-foot">
       <span>© {build.date.slice(0, 4)} raphael benzecry</span>
-      <span>build: {build.sha}</span>
-      <span>built_at: {build.date}</span>
+      <span>build: {build.sha} · {build.date}</span>
       <span>{c.footer}</span>
     </footer>
   </section>
 
   <script>
-    // Project filter (was React state): hides cards whose tags don't match.
+    // Project filter: hides cards whose tags don't match.
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
     const cards = document.querySelectorAll<HTMLElement>('.vb-proj[data-filters]');
     buttons.forEach((btn) => {
@@ -315,5 +373,28 @@ const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label
         });
       });
     });
+
+    // Kotlin / Swift tabs on the code card.
+    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((box) => {
+      const tabs = box.querySelectorAll<HTMLButtonElement>('[data-tab]');
+      const panels = box.querySelectorAll<HTMLElement>('[data-panel]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            t.classList.toggle('on', t === tab);
+            t.setAttribute('aria-selected', String(t === tab));
+          });
+          panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+        });
+      });
+    });
+
+    // cups_today follows the local clock: one when the day starts, one more every few hours.
+    const h = new Date().getHours();
+    const cups = h < 7 ? 0 : Math.min(4, 1 + Math.floor((h - 7) / 4));
+    const cupsEl = document.querySelector<HTMLElement>('[data-cups]');
+    const glyphs = document.querySelector<HTMLElement>('[data-cups-glyphs]');
+    if (cupsEl) cupsEl.textContent = String(cups);
+    if (glyphs) glyphs.textContent = '☕'.repeat(cups);
   </script>
 </Base>

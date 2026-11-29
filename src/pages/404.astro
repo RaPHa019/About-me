@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../site';
+---
+<Base lang="en" title="404 — this cup is empty" description="Page not found." file="404.kt" altHref={href('pt', '/')}>
+  <section class="vb-404">
+    <svg class="vb-404-cup" viewBox="0 0 26 18" aria-hidden="true">
+      <path class="sb-coffee-cup" d="M3 4h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+      <path class="sb-coffee-cup" d="M17 6.5h2a2.5 2.5 0 0 1 0 5h-2" />
+    </svg>
+    <pre class="vb-prompt">// 404</pre>
+    <h1>this cup is empty</h1>
+    <p>The page you asked for isn't here. <span lang="pt-BR">Esta página não existe.</span></p>
+    <div class="vb-hero-actions">
+      <a class="vb-btn vb-btn-primary" href={href('en', '/')}><span>goHome()</span><span class="vb-key">↵</span></a>
+      <a class="vb-btn" href={href('pt', '/')}><span>/pt/</span><span class="vb-key">→</span></a>
+    </div>
+  </section>
+</Base>

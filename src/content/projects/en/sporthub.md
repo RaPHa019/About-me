@@ -14,6 +14,12 @@ metrics:
   - { k: Stage, v: MVP }
   - { k: Stack, v: RN }
   - { k: Backend, v: Supabase }
+shots:
+  - { src: img/sporthub/01-mapa.webp, alt: "Nearby spots on the map" }
+  - { src: img/sporthub/02-spot.webp, alt: "Spot details and who is there now" }
+  - { src: img/sporthub/03-eventos.webp, alt: "Events nearby" }
+  - { src: img/sporthub/04-pickup.webp, alt: "A pickup game" }
+  - { src: img/sporthub/05-perfil.webp, alt: "Profile, XP and check-ins" }
 hue: 200
 ---
 
