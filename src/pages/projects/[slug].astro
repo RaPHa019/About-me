@@ -1,0 +1,12 @@
+---
+import CaseStudy from '../../components/CaseStudy.astro';
+import { getProjects } from '../../content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('en');
+  return projects.map((entry, index) => ({ params: { slug: entry.data.project }, props: { entry, index } }));
+}
+
+const { entry, index } = Astro.props;
+---
+<CaseStudy entry={entry} index={index} />

@@ -1,0 +1,319 @@
+---
+import Base from '../layouts/Base.astro';
+import Divider from './Divider.astro';
+import Stripe from './Stripe.astro';
+import { SITE, href, asset, type Lang } from '../site';
+import { getProfile, getProjects, getExperience, buildInfo } from '../content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+
+const c = await getProfile(lang);
+const projects = await getProjects(lang);
+const experience = await getExperience();
+const build = buildInfo();
+const contacts = `{ "email": "${SITE.email}", "linkedin": "${SITE.linkedin.label}", "github": "${SITE.github.label}" }`;
+---
+
+<Base lang={lang} title={c.title} description={c.description} file="portfolio.mdx" altHref={href(other, '/')}>
+  <section class="vb-hero">
+    <div class="vb-hero-left">
+      <pre class="vb-prompt">{'> whoami'}</pre>
+      <h1 class="vb-name">
+        <span>Raphael</span>
+        <span>Benzecry</span>
+        <span class="vb-name-caret">_</span>
+      </h1>
+      <div class="vb-role">
+        <span class="vb-role-bracket">[</span>
+        <span>mobile_engineer</span>
+        <span class="vb-comma">,</span>
+        <span>tech_lead</span>
+        <span class="vb-role-bracket">]</span>
+      </div>
+      <p class="vb-tagline">{c.tagline}</p>
+      <div class="vb-meta-line">
+        <span>{c.city}</span>
+        <span class="vb-sep">·</span>
+        <span>{SITE.email}</span>
+      </div>
+
+      <div class="vb-hero-actions">
+        <a class="vb-btn vb-btn-primary" href="#contact">
+          <span>./contact</span>
+          <span class="vb-key">↵</span>
+        </a>
+        <a class="vb-btn" href="#work">
+          <span>ls ./{c.nav.projects}</span>
+          <span class="vb-key">↓</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="vb-hero-right">
+      <div class="vb-card">
+        <div class="vb-card-head">
+          <span>profile.json</span>
+          <span class="vb-card-dots">● ● ●</span>
+        </div>
+        <div class="vb-card-body vb-json">
+          <div><span class="vb-k">"name"</span>: <span class="vb-s">"{SITE.name}"</span>,</div>
+          <div><span class="vb-k">"role"</span>: <span class="vb-s">"{c.jsonRole}"</span>,</div>
+          <div><span class="vb-k">"location"</span>: <span class="vb-s">"{c.city}"</span>,</div>
+          <div><span class="vb-k">"yoe"</span>: <span class="vb-n">6</span>,</div>
+          <div><span class="vb-k">"domains"</span>: [</div>
+          <div class="vb-ind"><span class="vb-s">"fintech"</span>, <span class="vb-s">"logistics"</span>, <span class="vb-s">"high-scale"</span></div>
+          <div>],</div>
+          <div><span class="vb-k">"stack"</span>: [<span class="vb-s">"React Native"</span>, <span class="vb-s">"SwiftUI"</span>, <span class="vb-s">"KMP"</span>],</div>
+          <div><span class="vb-k">"available"</span>: <span class="vb-b">true</span></div>
+        </div>
+      </div>
+
+      <div class="vb-portrait">
+        <img class="vb-profile-img" src={asset(SITE.photo)} alt={SITE.name}
+          style="aspect-ratio:1 / 1; width:100%; object-fit:cover; object-position:center top; border:1px solid var(--rule);" />
+        <div class="vb-portrait-tags">
+          <span>#available</span>
+          <span>#remote-friendly</span>
+          <span>#senior-mobile</span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <Divider label={`/// SELECTED.WORK · ${projects.length} ITEMS`} />
+
+  <section id="work" class="vb-work">
+    <div class="vb-section-head">
+      <div class="vb-section-no">§ 01</div>
+      <h2>{c.sections.work}</h2>
+      <div class="vb-filters">
+        {c.nav.filters.map((f) => (
+          <button type="button" class:list={['vb-filter', { on: f.id === 'all' }]} data-filter={f.id}>{f.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="vb-work-grid">
+      {projects.map(({ data: p }, i) => {
+        const detail = href(lang, `/projects/${p.project}/`);
+        return (
+          <article class="vb-proj" data-filters={p.filters.join(' ')}>
+            <div class="vb-proj-num">/{String(i + 1).padStart(3, '0')}</div>
+            <a class="vb-proj-cover" href={detail} tabindex="-1" aria-hidden="true">
+              <Stripe ratio="16 / 10" label={p.name.toLowerCase()} hue={p.hue} />
+              <div class="vb-proj-overlay">
+                <div class="vb-proj-overlay-text">$ open {p.project}.app</div>
+              </div>
+            </a>
+            <div class="vb-proj-info">
+              <div class="vb-proj-titlerow">
+                <h3>{p.name}</h3>
+                <span class="vb-proj-year">{p.year}</span>
+              </div>
+              <div class="vb-proj-cat">
+                <span class="vb-tag">{p.category}</span>
+                <span class="vb-tag">{p.role}</span>
+              </div>
+              <p>{p.blurb}</p>
+              <div class="vb-proj-stack">
+                {p.stack.map((s) => <span class="vb-chip">{s}</span>)}
+              </div>
+              <table class="vb-metrics">
+                <tbody>
+                  {p.metrics.map((m) => (
+                    <tr>
+                      <td>{m.k}</td>
+                      <td class="vb-metric-dots"></td>
+                      <td class="vb-metric-v">{m.v}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <a class="vb-proj-link" href={detail}>→ read_case_study()</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <Divider label="/// ABOUT.ME" />
+
+  <section id="about" class="vb-about">
+    <div class="vb-section-head">
+      <div class="vb-section-no">§ 02</div>
+      <h2>{c.sections.about}</h2>
+    </div>
+    <div class="vb-about-grid">
+      <div class="vb-about-text">
+        <p class="vb-about-lead">{c.aboutLead}</p>
+        {c.aboutParagraphs.map((t) => <p>{t}</p>)}
+      </div>
+      <div class="vb-about-side">
+        <img class="vb-profile-img" src={asset(SITE.photo)} alt={SITE.name} loading="lazy"
+          style="aspect-ratio:3 / 4; width:100%; object-fit:cover; object-position:center top; border:1px solid var(--rule);" />
+        <div class="vb-about-facts">
+          {c.facts.map((f) => <div><span>{f.k}</span><span>{f.v}</span></div>)}
+        </div>
+      </div>
+    </div>
+
+    <div class="vb-skills">
+      <div class="vb-skills-head">
+        <span>// stack.ts</span>
+        <span>{c.skillsCaption}</span>
+      </div>
+      <div class="vb-skills-grid">
+        {c.skills.map((g) => (
+          <div class="vb-skill-block">
+            <div class="vb-skill-head">{g.group.toLowerCase()}</div>
+            <ul>
+              {g.items.map((it) => <li><span class="vb-skill-dash">─</span>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Divider label="/// CAREER.LOG" />
+
+  <section id="experience" class="vb-exp">
+    <div class="vb-section-head">
+      <div class="vb-section-no">§ 03</div>
+      <h2>{c.sections.experience}</h2>
+    </div>
+    <div class="vb-exp-grid">
+      {experience.map(({ data: e }) => (
+        <div class="vb-exp-row">
+          <div class="vb-exp-period">
+            <span class="vb-exp-bar">│</span>
+            <span>{e.period[lang]}</span>
+          </div>
+          <div class="vb-exp-co">
+            <h4>{e.company}</h4>
+            <div class="vb-exp-role">{e.role[lang]} · {e.location}</div>
+          </div>
+          <ul class="vb-exp-bullets">
+            {e.bullets[lang].map((b) => <li><span class="vb-exp-glyph">▸</span>{b}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Divider label="/// EDUCATION + LANGUAGES" />
+
+  <section id="education" class="vb-edu">
+    <div class="vb-edu-grid">
+      <div class="vb-edu-col">
+        <div class="vb-section-head vb-section-head-inline">
+          <div class="vb-section-no">§ 04</div>
+          <h2>{c.sections.education}</h2>
+        </div>
+        <div class="vb-edu-list">
+          {c.education.map((e) => (
+            <div class="vb-edu-row">
+              <div class="vb-edu-period">
+                <span class="vb-exp-bar">│</span>
+                <span>{e.period}</span>
+              </div>
+              <div>
+                <h4>{e.school}</h4>
+                <div class="vb-edu-meta">{e.degree} · {e.location}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="vb-edu-col">
+        <div class="vb-section-head vb-section-head-inline">
+          <div class="vb-section-no">§ 05</div>
+          <h2>{c.sections.languages}</h2>
+        </div>
+        <div class="vb-lang-list">
+          {c.languages.map((l) => (
+            <div class="vb-lang-row">
+              <div class="vb-lang-info">
+                <h4>{l.lang}</h4>
+                <div class="vb-lang-level">{l.level}</div>
+              </div>
+              <div class="vb-lang-dots">
+                {[1, 2, 3, 4, 5].map((n) => <span class:list={[{ on: n <= l.dots }]}></span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Divider label="/// CONTACT.SH" />
+
+  <section id="contact" class="vb-contact">
+    <div class="vb-section-head">
+      <div class="vb-section-no">§ 06</div>
+      <h2>{c.sections.contact}</h2>
+    </div>
+
+    <div class="vb-terminal">
+      <div class="vb-term-head">
+        <span class="vb-card-dots">● ● ●</span>
+        <span>raphael@portfolio: ~ — zsh — 80×24</span>
+        <span></span>
+      </div>
+      <div class="vb-term-body">
+        <div><span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ cat /etc/contacts</div>
+        <div class="vb-term-out">{contacts}</div>
+        <div><span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ echo $STATUS</div>
+        <div class="vb-term-out">{c.contactBlurb}</div>
+        <div class="vb-term-line">
+          <span class="vb-term-prompt">raphael@portfolio</span> <span class="vb-term-tilde">~</span> $ <span class="vb-term-cursor">▮</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vb-contact-grid">
+      <a class="vb-contact-card vb-cc-primary" href={`mailto:${SITE.email}`}>
+        <div class="vb-cc-label">// email</div>
+        <div class="vb-cc-value">{SITE.email}</div>
+        <div class="vb-cc-arrow">↗</div>
+      </a>
+      <a class="vb-contact-card" href={SITE.linkedin.href} rel="me noopener" target="_blank">
+        <div class="vb-cc-label">// linkedin</div>
+        <div class="vb-cc-value">{SITE.linkedin.label}</div>
+        <div class="vb-cc-arrow">↗</div>
+      </a>
+      <a class="vb-contact-card" href={SITE.github.href} rel="me noopener" target="_blank">
+        <div class="vb-cc-label">// github</div>
+        <div class="vb-cc-value">{SITE.github.label}</div>
+        <div class="vb-cc-arrow">↗</div>
+      </a>
+    </div>
+
+    <footer class="vb-foot">
+      <span>© {build.date.slice(0, 4)} raphael benzecry</span>
+      <span>build: {build.sha}</span>
+      <span>built_at: {build.date}</span>
+      <span>{c.footer}</span>
+    </footer>
+  </section>
+
+  <script>
+    // Project filter (was React state): hides cards whose tags don't match.
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('.vb-proj[data-filters]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.toggle('on', b === btn));
+        cards.forEach((card) => {
+          card.hidden = id !== 'all' && !(card.dataset.filters ?? '').split(' ').includes(id ?? '');
+        });
+      });
+    });
+  </script>
+</Base>

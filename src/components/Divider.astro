@@ -1,0 +1,9 @@
+---
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="vb-divider">
+  <div class="vb-divider-rule"></div>
+  <span class="vb-divider-label">{label}</span>
+  <div class="vb-divider-rule"></div>
+</div>

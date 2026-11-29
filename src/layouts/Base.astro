@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** File shown in the status bar, e.g. portfolio.mdx */
+  file: string;
+  /** Same page in the other language */
+  altHref: string;
+}
+
+const { lang, title, description, file, altHref } = Astro.props;
+const otherLang: Lang = lang === 'en' ? 'pt' : 'en';
+---
+
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang={otherLang === 'pt' ? 'pt-BR' : 'en'} href={altHref} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      // Runs before paint so the saved theme never flashes. Dark is the default.
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="vb-root">
+      <header class="vb-status">
+        <div class="vb-status-left">
+          <span class="vb-status-dot"></span>
+          <span class="vb-status-path">~/raphael-benzecry/<b>{file}</b></span>
+        </div>
+        <div class="vb-status-center">
+          <span>main</span>
+          <span class="vb-sep">·</span>
+          <span>READY</span>
+        </div>
+        <div class="vb-status-right">
+          <span data-clock>--:--:--</span>
+          <span class="vb-sep">·</span>
+          <span>BRT−03:00</span>
+          <a class="vb-status-btn" href={altHref} hreflang={otherLang} data-lang-switch>lang:{lang}</a>
+          <button class="vb-status-btn" type="button" data-theme-toggle>theme:dark</button>
+        </div>
+      </header>
+
+      <div class="vb-rule"></div>
+
+      <slot />
+    </div>
+
+    <script>
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const clock = document.querySelector<HTMLElement>('[data-clock]');
+      const tick = () => {
+        const d = new Date();
+        if (clock) clock.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      };
+      tick();
+      setInterval(tick, 1000);
+
+      const root = document.documentElement;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const paint = () => {
+        if (toggle) toggle.textContent = `theme:${root.dataset.theme === 'light' ? 'light' : 'dark'}`;
+      };
+      paint();
+      toggle?.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {}
+        paint();
+      });
+    </script>
+  </body>
+</html>
