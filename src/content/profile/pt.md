@@ -2,18 +2,10 @@
 lang: pt
 title: Raphael Benzecry — Engenheiro Mobile Sênior
 description: Senior Mobile Engineer com 6+ anos construindo apps escaláveis em fintech, logística e produtos digitais de alto volume.
-nav:
-  projects: projetos
-  filters:
-    - { id: all, label: todos }
-    - { id: ios, label: ios }
-    - { id: kmp, label: kmp }
-    - { id: sport, label: esporte }
 city: Campinas, SP — Brasil
-tagline: Senior Mobile Engineer com 6+ anos construindo apps escaláveis em fintech, logística e produtos digitais de alto volume.
-jsonRole: Eng. Mobile Sênior
+tagline: Sou engenheiro mobile sênior. Desenho, construo e publico apps iOS e Android, da primeira tela até a loja.
 sections:
-  work: Projetos Independentes
+  work: O que eu construí
   about: Sobre
   experience: Experiência
   education: Educação
@@ -25,11 +17,10 @@ aboutParagraphs:
   - Mindset orientado a produto, colaborando próximo com times de business, design e operações para entregar soluções mobile de impacto. Forte em arquitetura híbrida/nativa escalável.
   - "Experiência abrangente: definição de arquitetura, evolução de produto, otimização de performance, design systems, modularização e developer experience."
 facts:
-  - { k: WORK, v: "@ PicPay · módulo Business Cards" }
-  - { k: FAV, v: Muay Thai · KMP · SwiftUI }
-  - { k: LIVES, v: "Campinas, SP — Brasil" }
-  - { k: YEARS, v: 6+ anos em mobile }
-skillsCaption: ferramentas que uso semanalmente
+  - { k: Trabalho, v: "@ PicPay · módulo Business Cards" }
+  - { k: Favoritos, v: Muay Thai · KMP · SwiftUI }
+  - { k: Mora em, v: "Campinas, SP — Brasil" }
+  - { k: Experiência, v: 6+ anos em mobile }
 skills:
   - { group: Mobile, items: [React Native, Swift / SwiftUI, Kotlin / Compose, Kotlin Multiplatform] }
   - { group: Arquitetura, items: [Clean Architecture, Modularização, Micro-Apps, Design Patterns, Design Systems] }
@@ -38,30 +29,53 @@ skills:
 education:
   - { school: CETECAMP, degree: Técnico em Tecnologia da Informação, period: 2016 — 2018, location: "Campinas, BR" }
 languages:
-  - { lang: Português, level: Nativo, dots: 5 }
-  - { lang: Inglês, level: Avançado · Profissional, dots: 4 }
+  - { lang: Português, level: Nativo }
+  - { lang: Inglês, level: Avançado · Profissional }
 now:
   title: O que eu estou fazendo agora
   updated: "2026-11-28"
   updatedLabel: atualizado em
   items:
-    - { k: work, v: "Senior Mobile Engineer na PicPay, no módulo de Business Cards." }
-    - { k: building, v: "WaiKru, sozinho: app Kotlin Multiplatform com backend próprio em Kotlin, nas lojas.", href: /projects/waikru/ }
-    - { k: studying, v: "System design, um conceito por vez." }
-    - { k: looking_for, v: "O próximo emprego remoto, em dólar." }
+    - { k: Trabalho, v: "Senior Mobile Engineer na PicPay, no módulo de Business Cards." }
+    - { k: Construindo, v: "WaiKru, sozinho: app Kotlin Multiplatform com backend próprio em Kotlin, na App Store.", href: /projects/waikru/ }
+    - { k: Estudando, v: "System design, um conceito por vez." }
+    - { k: Procurando, v: "O próximo emprego remoto, em dólar." }
 contactBlurb: Aberto a posições sênior/staff em mobile, consultoria e arquitetura. Resposta em até 48h.
-contactHello: Oi! Procurando um dev mobile sênior?
+contactHello: Procurando um dev mobile sênior?
 footer: compilado com ☕ em Campinas
+proof:
+  - { n: "6+", t: "anos criando apps mobile em fintech e logística" }
+  - { n: "2", t: "apps meus na App Store: WaiKru e MyCollections" }
+  - { n: "+22%", t: "de retenção no Neon, com ajuda do pagamento automático do DAS que implementei" }
+  - { n: "+20%", t: "de NPS no Neon, com ajuda do trabalho em performance e UX" }
 ui:
-  open: abrir
-  more: mais
+  menu: { work: Projetos, experience: Experiência, contact: Contato }
+  theme: Alternar entre claro e escuro
+  skip: Pular para o conteúdo
+  tryIt: Pode mexer, funciona. Toque num app.
+  phone: Um celular que funciona. Toque num app para abrir.
+  seeWork: Ver os projetos
+  write: Falar comigo
+  copy: Copiar e-mail
+  copied: Copiado
+  caseStudy: Ler o estudo de caso
+  store: App Store
+  nextScreen: Próxima tela
+  home: Ir para a tela inicial
+  refill: Encher
+  coffee: Café
+  coffeeNote: Acaba ao longo do dia, igual ao meu.
+  career: Carreira
+  stack: Stack
   screens: Telas
   demo: Telas reais do app, com dados de demonstração.
+  nextProject: Próximo projeto
+  allProjects: Todos os projetos
 caseStudy:
-  back: ← cd ../projetos
-  details: Detalhes
+  role: Papel
+  year: Ano
+  status: Status
   stack: Stack
-  links: Links
 ---
 
 Cópia do site em português (servida em `/pt/`).

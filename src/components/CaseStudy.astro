@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Divider from './Divider.astro';
 import Phone from './Phone.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import { href, asset, type Lang } from '../site';
-import { getProfile } from '../content';
+import { getProfile, getProjects } from '../content';
 
 interface Props { entry: CollectionEntry<'projects'>; index: number }
 const { entry, index } = Astro.props;
@@ -12,94 +11,47 @@ const p = entry.data;
 const lang = p.lang as Lang;
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 const c = await getProfile(lang);
+const all = await getProjects(lang);
+const next = all[(index + 1) % all.length]!.data;
 const { Content } = await render(entry);
-const ext = p.stack.includes('SwiftUI') ? 'swift' : p.stack.includes('React Native') ? 'tsx' : 'kt';
 ---
 
-<Base
-  lang={lang}
-  title={`${p.name} — ${c.title}`}
-  description={p.blurb}
-  file={`${p.name}.${ext}`}
-  altHref={href(other, `/projects/${p.project}/`)}
->
-  <section class="vb-case">
-    <a class="vb-case-back" href={`${href(lang, '/')}#work`}>{c.caseStudy.back}</a>
-
-    <div class="vb-case-head">
-      <div class="vb-section-no">§ 01 /{String(index + 1).padStart(3, '0')}</div>
-      <h1>{p.name}</h1>
-      <span class="vb-proj-year">{p.year} · {p.status}</span>
-    </div>
-    <div class="vb-proj-cat">
-      <span class="vb-tag">{p.category}</span>
-      <span class="vb-tag">{p.role}</span>
-    </div>
-
-    {p.shots.length > 0 ? (
-      <figure class="vb-gallery" aria-label={c.ui.screens}>
-        <div class="vb-gallery-track">
-          {p.shots.map((s, i) => (
-            <div class="vb-gallery-item">
-              <Phone src={s.src} alt={s.alt} name={p.name} hue={p.hue} eager={i < 3} />
-              <span class="vb-gallery-cap">{String(i + 1).padStart(2, '0')} · {s.alt}</span>
-            </div>
-          ))}
-        </div>
-        <figcaption class="vb-gallery-note">{c.ui.demo}</figcaption>
-      </figure>
-    ) : (
-      <div class="vb-gallery vb-gallery-empty">
-        <Phone name={p.name} icon={p.icon} hue={p.hue} />
+<Base lang={lang} title={`${p.name} — ${c.title}`} description={p.blurb} altHref={href(other, `/projects/${p.project}/`)}>
+  <article>
+    <header class="case-head" data-project={p.project}>
+      <div class="case-title">
+        {p.icon && <img src={asset(p.icon)} alt="" width="96" height="96" />}
+        <h1>{p.name}</h1>
       </div>
-    )}
-
-    <div class="vb-case-grid">
-      <div class="vb-case-body">
-        <Content />
+      <p class="lead">{p.blurb}</p>
+      <div class="actions">
+        {p.links.map((l) => <a class="btn solid" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+        <a class="btn" href={`${href(lang, '/')}#work`}>{c.ui.allProjects}</a>
       </div>
+      <div class="gallery" role="region" aria-label={c.ui.screens} tabindex="0">
+        {p.shots.map((s, i) => (
+          <figure>
+            <Phone src={s.src} alt={s.alt} eager={i < 3} style={i === 0 ? `view-transition-name:phone-${p.project}` : undefined} />
+            <figcaption>{s.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="case-note">{c.ui.demo}</p>
+    </header>
 
-      <aside class="vb-case-side">
-        <div class="vb-case-app" style={`--hue:${p.hue}`}>
-          {p.icon ? <img class="vb-case-icon" src={asset(p.icon)} alt="" width="72" height="72" /> :
-            <span class="vb-case-icon vb-case-icon-letter" aria-hidden="true">{p.name.slice(0, 1)}</span>}
-          <div>
-            <div class="vb-case-app-name">{p.name}</div>
-            <div class="vb-case-app-status">{p.status}</div>
-          </div>
-        </div>
-        <div class="vb-card">
-          <div class="vb-card-head">
-            <span>{c.caseStudy.details}</span>
-            <span class="vb-card-dots">● ● ●</span>
-          </div>
-          <div class="vb-card-body">
-            <table class="vb-metrics">
-              <tbody>
-                {p.metrics.map((m) => (
-                  <tr>
-                    <td>{m.k}</td>
-                    <td class="vb-metric-dots"></td>
-                    <td class="vb-metric-v">{m.v}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div class="vb-proj-stack">
-              {p.stack.map((s) => <span class="vb-chip">{s}</span>)}
-            </div>
-            {p.links.length > 0 && (
-              <div class="vb-case-links">
-                {p.links.map((l) => (
-                  <a class="vb-proj-link" href={l.href} target="_blank" rel="noopener">→ {l.label} ↗</a>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </aside>
+    <div class="case-body wrap">
+      <dl>
+        <div><dt>{c.caseStudy.role}</dt><dd>{p.role}</dd></div>
+        <div><dt>{c.caseStudy.year}</dt><dd>{p.year}</dd></div>
+        <div><dt>{c.caseStudy.status}</dt><dd>{p.status}</dd></div>
+        <div><dt>{c.caseStudy.stack}</dt><dd>{p.stack.join(', ')}</dd></div>
+      </dl>
+      <div class="prose"><Content /></div>
     </div>
-  </section>
+  </article>
 
-  <Divider label={`/// EOF · ${p.name.toUpperCase()}.${ext.toUpperCase()}`} />
+  <a class="case-next" data-project={next.project} href={href(lang, `/projects/${next.project}/`)}>
+    <span>{c.ui.nextProject}</span>
+    <b>{next.name}</b>
+  </a>
 </Base>

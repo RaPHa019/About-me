@@ -21,6 +21,12 @@ npm run check    # type-check .astro and content
 | Projects | `src/content/projects/{en,pt}/<project>.md`: frontmatter is the card, the body is the case study at `/projects/<project>/` |
 | Email, GitHub, LinkedIn, photo | `src/site.ts` |
 
+## Design
+
+- Each project is a colour field: `[data-project='<slug>']` in `src/styles/global.css`. A new project needs its own line.
+- The phone in the hero is `src/components/Device.astro`. Its apps come from the same content files.
+- `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the hero changes.
+
 ## Deploy
 
 `.github/workflows/deploy.yml` builds on every PR and publishes to GitHub Pages on `main`
