@@ -1,0 +1,114 @@
+---
+// The code beside the phone, like a Compose Preview or an Xcode canvas. It is wired both ways:
+// clicking a value changes the phone, and using the phone changes the code. The log below
+// prints the events the phone really sends.
+import type { Lang } from '../site';
+import { getProfile } from '../content';
+
+interface Props { lang: Lang }
+const c = await getProfile(Astro.props.lang);
+const e = c.ui.editor;
+---
+
+<div class="ed" data-editor role="group" aria-label={e.label}>
+  <div class="ed-tabs">
+    <button type="button" data-lang="kt" aria-pressed="true">Raphael.kt</button>
+    <button type="button" data-lang="swift" aria-pressed="false">Raphael.swift</button>
+    <span>{e.hint}</span>
+  </div>
+  <div class="ed-code" data-code="kt">
+    <p><i class="a">@Preview</i></p>
+    <p><i class="k">fun</i> <i class="t">Raphael</i>() = Phone(</p>
+    <p class="in">accent = Color(<button type="button" data-set="accent" aria-label={e.accent}><s></s><b data-v="accent-kt">0xFFFF4A1C</b></button>),</p>
+    <p class="in">coffee = <button type="button" data-set="coffee" aria-label={c.ui.refill}><b data-v="coffee-kt">0.60f</b></button>,</p>
+    <p class="in">open = <button type="button" data-set="open" aria-label={e.open}><b data-v="open-kt">null</b></button>,</p>
+    <p class="in">layoutBounds = <button type="button" data-set="bounds" aria-label={e.bounds}><b data-v="bounds">false</b></button>,</p>
+    <p>)</p>
+  </div>
+  <div class="ed-code" data-code="swift" hidden>
+    <p><i class="a">#Preview</i> {'{'}</p>
+    <p class="in"><i class="t">Phone</i>(</p>
+    <p class="in2">accent: Color(hex: <button type="button" data-set="accent" aria-label={e.accent}><s></s><b data-v="accent-swift">0xFF4A1C</b></button>),</p>
+    <p class="in2">coffee: <button type="button" data-set="coffee" aria-label={c.ui.refill}><b data-v="coffee-swift">0.60</b></button>,</p>
+    <p class="in2">open: <button type="button" data-set="open" aria-label={e.open}><b data-v="open-swift">nil</b></button>,</p>
+    <p class="in2">layoutBounds: <button type="button" data-set="bounds" aria-label={e.bounds}><b data-v="bounds">false</b></button></p>
+    <p class="in">) {'}'}</p>
+  </div>
+  <ol class="ed-log" data-log aria-hidden="true"></ol>
+</div>
+
+<script>
+  const ed = document.querySelector<HTMLElement>('[data-editor]');
+  if (ed) {
+    const root = document.documentElement;
+    const put = (key: string, text: string) =>
+      ed.querySelectorAll<HTMLElement>(`[data-v="${key}"]`).forEach((el) => {
+        if (el.textContent === text) return;
+        el.textContent = text;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          el.animate([{ background: 'var(--accent)', color: '#12100c' }, {}], { duration: 700, easing: 'ease-out' });
+        }
+      });
+
+    const log = ed.querySelector('[data-log]');
+    const say = (tag: string, msg: string) => {
+      const li = document.createElement('li');
+      const time = document.createElement('time');
+      time.textContent = new Date().toTimeString().slice(0, 8);
+      const b = document.createElement('b');
+      b.textContent = tag;
+      li.append(time, b, msg);
+      log?.append(li);
+      while (log && log.children.length > 3) log.firstElementChild?.remove();
+    };
+
+    const ACCENTS = ['FF4A1C', 'E8B04B', '3DDC84', '5AA2FF', 'FF6FA3'];
+    let accent = 0;
+    let openApp: string | null = null;
+    const phone = (type: string, app?: string) => document.dispatchEvent(new CustomEvent('phone:do', { detail: { type, app } }));
+
+    const actions: Record<string, () => void> = {
+      accent: () => {
+        accent = (accent + 1) % ACCENTS.length;
+        const hex = ACCENTS[accent]!;
+        root.style.setProperty('--accent', `#${hex}`);
+        put('accent-kt', `0xFF${hex}`);
+        put('accent-swift', `0x${hex}`);
+        say('Theme', `accent #${hex}`);
+      },
+      coffee: () => phone('refill'),
+      open: () => (openApp ? phone('home') : phone('open', 'waikru')),
+      bounds: () => document.dispatchEvent(new Event('bounds:toggle')),
+    };
+    ed.querySelectorAll<HTMLElement>('[data-set]').forEach((el) => el.addEventListener('click', () => actions[el.dataset.set ?? '']?.()));
+
+    document.addEventListener('phone:did', (ev) => {
+      const { type, app, ms, level } = (ev as CustomEvent).detail;
+      if (type === 'coffee' || type === 'refill') {
+        put('coffee-kt', `${level.toFixed(2)}f`);
+        put('coffee-swift', level.toFixed(2));
+        if (type === 'refill') say('Coffee', 'refill 100%');
+        return;
+      }
+      openApp = type === 'open' ? app : null;
+      put('open-kt', openApp ? `App.${openApp}` : 'null');
+      put('open-swift', openApp ? `.${openApp}` : 'nil');
+      say('Launcher', type === 'open' ? `open ${app} ${ms}ms` : `home ${ms}ms`);
+    });
+    document.addEventListener('bounds:did', (ev) => {
+      const on = (ev as CustomEvent<boolean>).detail;
+      put('bounds', String(on));
+      say('Layout', `bounds ${on ? 'on' : 'off'}`);
+    });
+
+    const tabs = ed.querySelectorAll<HTMLButtonElement>('[data-lang]');
+    tabs.forEach((tab) =>
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        ed.querySelectorAll<HTMLElement>('[data-code]').forEach((p) => (p.hidden = p.dataset.code !== tab.dataset.lang));
+      }),
+    );
+    say('Phone', 'ready');
+    phone('sync');
+  }
+</script>

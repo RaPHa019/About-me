@@ -52,7 +52,6 @@ ui:
   menu: { work: Projetos, experience: Experiência, contact: Contato }
   theme: Alternar entre claro e escuro
   skip: Pular para o conteúdo
-  tryIt: Pode mexer, funciona. Toque num app.
   phone: Um celular que funciona. Toque num app para abrir.
   seeWork: Ver os projetos
   write: Falar comigo
@@ -71,6 +70,12 @@ ui:
   demo: Telas reais do app, com dados de demonstração.
   nextProject: Próximo projeto
   allProjects: Todos os projetos
+  editor:
+    label: Código conectado ao celular
+    hint: clique num valor
+    accent: Trocar a cor de destaque
+    open: Abrir ou fechar um app no celular
+    bounds: Mostrar limites do layout
 caseStudy:
   role: Papel
   year: Ano

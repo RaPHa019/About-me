@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Device from './Device.astro';
+import Editor from './Editor.astro';
 import Phone from './Phone.astro';
 import { SITE, href, asset, type Lang } from '../site';
 import { getProfile, getProjects, getExperience } from '../content';
@@ -16,27 +17,29 @@ const experience = await getExperience();
 
 <Base lang={lang} title={c.title} description={c.description} altHref={href(other, '/')}>
   <section class="hero">
+    <h1>
+      <span class="sr">{SITE.name}</span>
+      {SITE.name.split(' ').map((word, i) => (
+        <span class="word" aria-hidden="true" data-word>{[...word].map((l) => <span>{l}</span>)}{i === 1 && <i class="caret"></i>}</span>
+      ))}
+    </h1>
     <div class="hero-text">
-      <h1>
-        <span class="sr">{SITE.name}</span>
-        {SITE.name.split(' ').map((word) => (
-          <span class="word" aria-hidden="true" data-word>{[...word].map((l) => <span>{l}</span>)}</span>
-        ))}
-      </h1>
       <p class="lead">{c.tagline}</p>
       <div class="actions">
         <a class="btn solid" href="#work">{c.ui.seeWork}</a>
         <a class="btn" href="#contact">{c.ui.write}</a>
       </div>
     </div>
+    <Editor lang={lang} />
     <div class="hero-phone">
       <Device lang={lang} />
-      <p class="hint">{c.ui.tryIt}</p>
     </div>
   </section>
 
-  <section class="proof wrap">
-    {c.proof.map((p) => <div><b>{p.n}</b><p>{p.t}</p></div>)}
+  <section class="diff wrap">
+    {c.proof.map((p) => (
+      <p class:list={{ add: p.n.startsWith('+') }}><b>{p.n}</b><span>{p.t}</span></p>
+    ))}
   </section>
 
   <section id="now" class="now wrap">
@@ -136,37 +139,36 @@ const experience = await getExperience();
   </section>
 
   <script>
-    // The name reacts to the pointer: letters near it get wider (Archivo's width axis).
-    const words = document.querySelectorAll<HTMLElement>('[data-word]');
-    if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-      const letters = [...words].flatMap((w) => [...w.children] as HTMLElement[]);
-      const REST = 100;
-      const width = letters.map(() => REST);
+    // The name reacts to the pointer: letters near it get lighter. The font is monospaced, so
+    // the weight changes and the line never moves.
+    const h1 = document.querySelector<HTMLElement>('.hero h1');
+    if (h1 && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      const letters = [...h1.querySelectorAll<HTMLElement>('[data-word] > span')];
+      const REST = 800;
+      const weight = letters.map(() => REST);
       let target = letters.map(() => REST);
       let frame = 0;
       const step = () => {
         let moving = false;
         letters.forEach((l, i) => {
-          const gap = target[i]! - width[i]!;
-          if (Math.abs(gap) < 0.2) return;
+          const gap = target[i]! - weight[i]!;
+          if (Math.abs(gap) < 1) return;
           moving = true;
-          width[i]! += gap * 0.16;
-          l.style.fontStretch = `${width[i]!.toFixed(1)}%`;
+          weight[i]! += gap * 0.14;
+          l.style.fontWeight = String(Math.round(weight[i]!));
         });
         frame = moving ? requestAnimationFrame(step) : 0;
       };
       const run = () => (frame ||= requestAnimationFrame(step));
-      const h1 = words[0]?.parentElement;
-      h1?.addEventListener('pointermove', (e) => {
-        const boxes = letters.map((l) => l.getBoundingClientRect());
-        target = boxes.map((b) => {
+      h1.addEventListener('pointermove', (e) => {
+        target = letters.map((l) => {
+          const b = l.getBoundingClientRect();
           const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
-          const near = Math.max(0, 1 - d / (b.height * 1.3));
-          return 78 + 47 * near;
+          return REST - 700 * Math.max(0, 1 - d / (b.height * 1.5));
         });
         run();
       });
-      h1?.addEventListener('pointerleave', () => {
+      h1.addEventListener('pointerleave', () => {
         target = letters.map(() => REST);
         run();
       });

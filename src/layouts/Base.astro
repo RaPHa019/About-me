@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/index.css';
 import '../styles/global.css';
+import mono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { SITE, href, asset, type Lang } from '../site';
 import { getProfile, buildInfo } from '../content';
@@ -22,7 +24,7 @@ const home = href(lang, '/');
 ---
 
 <!doctype html>
-<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'} data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,13 +36,14 @@ const home = href(lang, '/');
     <meta property="og:url" content={abs(Astro.url.pathname)} />
     <meta property="og:image" content={abs(asset('og.jpg'))} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ff4a1c" />
+    <meta name="theme-color" content="#12100c" />
     <link rel="canonical" href={abs(Astro.url.pathname)} />
     <link rel="alternate" hreflang={other === 'pt' ? 'pt-BR' : 'en'} href={abs(altHref)} />
     <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
     <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
     <script is:inline>
-      // Runs before paint so a saved theme never flashes. Without one, the system decides.
+      // Runs before paint so a saved theme never flashes. Dark is the default.
       try {
         var saved = localStorage.getItem('theme');
         if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
@@ -50,7 +53,7 @@ const home = href(lang, '/');
   <body>
     <a class="skip" href="#main">{c.ui.skip}</a>
     <header class="bar">
-      <a class="bar-name" href={home}>{SITE.name}</a>
+      <a class="bar-name" href={home}>raphael<span>.dev()</span></a>
       <nav>
         <a href={`${home}#work`}>{c.ui.menu.work}</a>
         <a href={`${home}#experience`}>{c.ui.menu.experience}</a>
@@ -58,6 +61,11 @@ const home = href(lang, '/');
       </nav>
       <div class="bar-tools">
         <a href={altHref} hreflang={other} aria-label={lang === 'pt' ? 'Read in English' : 'Ler em português'}>{other.toUpperCase()}</a>
+        <button type="button" data-bounds-toggle aria-pressed="false" aria-label={c.ui.editor.bounds} title={c.ui.editor.bounds}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M8.500 8.500h7v7h-7z" />
+          </svg>
+        </button>
         <button type="button" data-theme-toggle aria-label={c.ui.theme}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
@@ -78,13 +86,41 @@ const home = href(lang, '/');
     <script>
       const root = document.documentElement;
       document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-        const now = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        const next = now === 'dark' ? 'light' : 'dark';
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
         root.dataset.theme = next;
         try {
           localStorage.setItem('theme', next);
         } catch {}
       });
+
+      // "Show layout bounds", the Android developer option, on this very page: every box gets an
+      // outline, and the one under the pointer shows its real size.
+      const toggle = document.querySelector('[data-bounds-toggle]');
+      const tip = document.createElement('div');
+      tip.className = 'bounds-tip';
+      tip.setAttribute('aria-hidden', 'true');
+      const measure = (e: PointerEvent) => {
+        const el = e.target as Element;
+        const { width, height } = el.getBoundingClientRect();
+        tip.textContent = `${el.localName} ${Math.round(width)} × ${Math.round(height)}`;
+        tip.style.translate = `${Math.min(e.clientX + 14, innerWidth - 190)}px ${Math.min(e.clientY + 18, innerHeight - 40)}px`;
+      };
+      const flip = () => {
+        const on = !('bounds' in root.dataset);
+        if (on) {
+          root.dataset.bounds = '';
+          document.body.append(tip);
+          addEventListener('pointermove', measure);
+        } else {
+          delete root.dataset.bounds;
+          tip.remove();
+          removeEventListener('pointermove', measure);
+        }
+        toggle?.setAttribute('aria-pressed', String(on));
+        document.dispatchEvent(new CustomEvent('bounds:did', { detail: on }));
+      };
+      toggle?.addEventListener('click', flip);
+      document.addEventListener('bounds:toggle', flip);
     </script>
   </body>
 </html>

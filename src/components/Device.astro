@@ -115,11 +115,17 @@ const building = c.now.items[1];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   if (device && screen && home && bar) {
+    // The editor listens to these, and asks for changes with `phone:do`.
+    const tell = (type: string, detail = {}) => document.dispatchEvent(new CustomEvent('phone:did', { detail: { type, ...detail } }));
+    let coffee = 0.6;
+
     // Clock and coffee: a full cup at 7:00, nearly empty by 23:00.
     const paintCoffee = (level: number) => {
       const pct = `${Math.round(level * 100)}%`;
       device.querySelectorAll<HTMLElement>('[data-coffee-fill]').forEach((el) => el.style.setProperty('--level', String(level)));
       device.querySelectorAll('[data-coffee-pct]').forEach((el) => (el.textContent = pct));
+      coffee = level;
+      tell('coffee', { level });
     };
     const clock = device.querySelector('[data-clock]');
     let refilled = false;
@@ -131,10 +137,12 @@ const building = c.now.items[1];
     };
     tick();
     setInterval(tick, 15000);
-    device.querySelector('[data-refill]')?.addEventListener('click', () => {
+    const refill = () => {
       refilled = true;
       paintCoffee(1);
-    });
+      tell('refill', { level: 1 });
+    };
+    device.querySelector('[data-refill]')?.addEventListener('click', refill);
 
     // Opening an app grows it out of its icon; going home runs the same animation backwards,
     // so it can be interrupted at any point.
@@ -155,6 +163,7 @@ const building = c.now.items[1];
 
     const settle = () => {
       if (!app) return;
+      const hadFocus = app.contains(document.activeElement) || document.activeElement === bar;
       app.hidden = true;
       bar.hidden = true;
       home.inert = false;
@@ -162,7 +171,7 @@ const building = c.now.items[1];
       moves.forEach((m) => m.cancel());
       moves = [];
       app = null;
-      opener?.focus({ preventScroll: true });
+      if (hadFocus) opener?.focus({ preventScroll: true });
     };
 
     const open = (id: string, from: HTMLElement) => {
@@ -196,12 +205,14 @@ const building = c.now.items[1];
         ),
         home.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.9)', opacity: 0.35 }], timing),
       ];
-      bar.focus({ preventScroll: true });
+      if (from.matches(':focus')) bar.focus({ preventScroll: true });
+      tell('open', { app: id, ms: timing.duration });
     };
 
     const goHome = () => {
       const lead = moves[0];
       if (!app || !lead) return;
+      if (!lead.onfinish) tell('home', { ms: calm.matches ? 1 : 416 });
       lead.onfinish = settle;
       moves.forEach((m) => {
         m.playbackRate = -1.25;
@@ -239,6 +250,17 @@ const building = c.now.items[1];
     bar.addEventListener('pointercancel', () => (startY = null));
     bar.addEventListener('pointerup', () => (startY = null));
     bar.addEventListener('click', goHome);
+
+    document.addEventListener('phone:do', (e) => {
+      const { type, app: id } = (e as CustomEvent).detail;
+      if (type === 'refill') refill();
+      if (type === 'home') goHome();
+      if (type === 'sync') tell('coffee', { level: coffee });
+      if (type === 'open') {
+        const from = device.querySelector<HTMLElement>(`[data-open="${id}"]`);
+        if (from) open(id, from);
+      }
+    });
 
     // Next screen, back to the first after the last.
     device.querySelectorAll<HTMLElement>('.app-shots').forEach((a) => {
