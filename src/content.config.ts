@@ -18,14 +18,13 @@ const projects = defineCollection({
     status: z.string(),
     role: z.string(),
     category: z.string(),
-    filters: z.array(z.string()),
     stack: z.array(z.string()),
+    /** One line for the home page; `blurb` opens the case study. */
+    hook: z.string(),
     blurb: z.string(),
-    metrics: z.array(z.object({ k: z.string(), v: z.string() })),
-    hue: z.number(),
-    /** App icon in public/, e.g. img/waikru/icon.webp. Without it the cover draws a CSS tile. */
+    /** App icon in public/, e.g. img/waikru/icon.webp. Without it a letter tile is drawn. */
     icon: z.string().optional(),
-    /** Real screens in public/, first one is the card cover. */
+    /** Real screens in public/, the first three play on the phone as the visitor scrolls. */
     shots: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
   }),
@@ -51,23 +50,16 @@ const profile = defineCollection({
     lang,
     title: z.string(),
     description: z.string(),
-    nav: z.object({ projects: z.string(), filters: z.array(z.object({ id: z.string(), label: z.string() })) }),
     city: z.string(),
     tagline: z.string(),
-    jsonRole: z.string(),
     sections: z.object({
-      work: z.string(), about: z.string(), experience: z.string(),
-      education: z.string(), languages: z.string(), contact: z.string(), now: z.string(),
+      experience: z.string(), education: z.string(), languages: z.string(), contact: z.string(),
     }),
     aboutLead: z.string(),
-    aboutParagraphs: z.array(z.string()),
-    facts: z.array(z.object({ k: z.string(), v: z.string() })),
-    skillsCaption: z.string(),
     skills: z.array(z.object({ group: z.string(), items: z.array(z.string()) })),
     education: z.array(z.object({ school: z.string(), degree: z.string(), period: z.string(), location: z.string() })),
-    languages: z.array(z.object({ lang: z.string(), level: z.string(), dots: z.number().min(0).max(5) })),
+    languages: z.array(z.object({ lang: z.string(), level: z.string() })),
     now: z.object({
-      title: z.string(),
       updated: z.string(),
       updatedLabel: z.string(),
       items: z.array(z.object({ k: z.string(), v: z.string(), href: z.string().optional() })),
@@ -75,8 +67,18 @@ const profile = defineCollection({
     contactBlurb: z.string(),
     contactHello: z.string(),
     footer: z.string(),
-    ui: z.object({ open: z.string(), more: z.string(), screens: z.string(), demo: z.string() }),
-    caseStudy: z.object({ back: z.string(), details: z.string(), stack: z.string(), links: z.string() }),
+    /** The lines under the hero, drawn as a diff: `+` numbers are additions. Only facts that are already in experience/ or projects/. */
+    proof: z.array(z.object({ n: z.string(), t: z.string() })),
+    ui: z.object({
+      menu: z.object({ work: z.string(), experience: z.string(), contact: z.string() }),
+      theme: z.string(), skip: z.string(), phone: z.string(), seeWork: z.string(),
+      write: z.string(), copy: z.string(), copied: z.string(), caseStudy: z.string(),
+      home: z.string(), refill: z.string(), coffee: z.string(),
+      coffeeNote: z.string(), career: z.string(), stack: z.string(), screens: z.string(), demo: z.string(),
+      nextProject: z.string(), allProjects: z.string(),
+      accent: z.string(), open: z.string(), bounds: z.string(),
+    }),
+    caseStudy: z.object({ role: z.string(), year: z.string(), status: z.string(), stack: z.string() }),
   }),
 });
 

@@ -1,19 +1,15 @@
 ---
 lang: pt
 project: waikru
-order: 2
+order: 1
 name: WaiKru
 year: "2025"
 status: Na App Store
 role: Founder · KMP Engineer
 category: Multiplataforma · Esporte
-filters: [kmp, sport]
 stack: [Kotlin Multiplatform, Compose Multiplatform, Ktor, PostgreSQL]
+hook: O professor de Muay Thai registra a aula. O app faz o resto.
 blurb: O app do professor de Muay Thai, e também o do aluno. O professor registra a aula que aconteceu (quem veio, quanto rendeu) e o caixa sai dela; o aluno declara o treino e o professor confirma. Uma UI em Compose para Android e iOS, com backend próprio em Kotlin.
-metrics:
-  - { k: Plataformas, v: iOS · Android }
-  - { k: Distribuição, v: App Store }
-  - { k: Arquitetura, v: KMP }
 icon: img/waikru/icon.webp
 shots:
   - { src: img/waikru/01-aulas.webp, alt: "Aulas da semana" }
@@ -22,7 +18,6 @@ shots:
   - { src: img/waikru/04-caixa.webp, alt: "Caixa do mês" }
   - { src: img/waikru/05-inicio-aluno.webp, alt: "Início do aluno: meta da semana" }
   - { src: img/waikru/06-card-de-treino.webp, alt: "Card de treino para compartilhar" }
-hue: 12
 links:
   - { label: App Store, href: "https://apps.apple.com/app/id6760953290" }
 ---

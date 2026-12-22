@@ -7,20 +7,15 @@ year: "2026"
 status: In development
 role: Founder · Full-stack Mobile
 category: Social · Sport
-filters: [sport]
 stack: [React Native, Expo, TypeScript, Supabase]
+hook: Find a court, see who’s there, join the game.
 blurb: Location-based sports community. Register the spots where you play, see who’s nearby, create or join pickup games and check in when you show up.
-metrics:
-  - { k: Stage, v: MVP }
-  - { k: Stack, v: RN }
-  - { k: Backend, v: Supabase }
 shots:
   - { src: img/sporthub/01-mapa.webp, alt: "Nearby spots on the map" }
   - { src: img/sporthub/02-spot.webp, alt: "Spot details and who is there now" }
   - { src: img/sporthub/03-eventos.webp, alt: "Events nearby" }
   - { src: img/sporthub/04-pickup.webp, alt: "A pickup game" }
   - { src: img/sporthub/05-perfil.webp, alt: "Profile, XP and check-ins" }
-hue: 200
 ---
 
 ## What it is
