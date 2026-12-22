@@ -17,7 +17,7 @@ const e = c.ui.editor;
     <span>{e.hint}</span>
   </div>
   <div class="ed-code" data-code="kt">
-    <p><i class="a">@Preview</i></p>
+    <p><i class="a">@Preview @Composable</i></p>
     <p><i class="k">fun</i> <i class="t">Raphael</i>() = Phone(</p>
     <p class="in">accent = Color(<button type="button" data-set="accent" aria-label={e.accent}><s></s><b data-v="accent-kt">0xFFFF4A1C</b></button>),</p>
     <p class="in">coffee = <button type="button" data-set="coffee" aria-label={c.ui.refill}><b data-v="coffee-kt">0.60f</b></button>,</p>
@@ -83,7 +83,7 @@ const e = c.ui.editor;
     ed.querySelectorAll<HTMLElement>('[data-set]').forEach((el) => el.addEventListener('click', () => actions[el.dataset.set ?? '']?.()));
 
     document.addEventListener('phone:did', (ev) => {
-      const { type, app, ms, level } = (ev as CustomEvent).detail;
+      const { type, app, name, ms, level } = (ev as CustomEvent).detail;
       if (type === 'coffee' || type === 'refill') {
         put('coffee-kt', `${level.toFixed(2)}f`);
         put('coffee-swift', level.toFixed(2));
@@ -91,9 +91,9 @@ const e = c.ui.editor;
         return;
       }
       openApp = type === 'open' ? app : null;
-      put('open-kt', openApp ? `App.${openApp}` : 'null');
+      put('open-kt', openApp ? `App.${name}` : 'null');
       put('open-swift', openApp ? `.${openApp}` : 'nil');
-      say('Launcher', type === 'open' ? `open ${app} ${ms}ms` : `home ${ms}ms`);
+      say('Launcher', type === 'open' ? `open ${name} ${ms}ms` : `home ${ms}ms`);
     });
     document.addEventListener('bounds:did', (ev) => {
       const on = (ev as CustomEvent<boolean>).detail;

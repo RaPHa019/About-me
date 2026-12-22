@@ -69,7 +69,7 @@ const building = c.now.items[1];
       </div>
 
       {projects.map(({ data: p }) => (
-        <section class="app app-shots" data-app={p.project} data-tone={p.project === 'sporthub' ? 'dark' : 'light'} aria-label={p.name} hidden>
+        <section class="app app-shots" data-app={p.project} data-name={p.name} data-tone={p.project === 'sporthub' ? 'dark' : 'light'} aria-label={p.name} hidden>
           <div class="shots" data-shots tabindex="0">
             {p.shots.map((s) => <img src={asset(s.src)} alt={s.alt} width="720" height="1560" loading="lazy" />)}
           </div>
@@ -82,19 +82,19 @@ const building = c.now.items[1];
         </section>
       ))}
 
-      <section class="app app-list" data-app="career" aria-label={c.ui.career} hidden>
+      <section class="app app-list" data-app="career" data-name="Career" aria-label={c.ui.career} hidden>
         <h2>{c.ui.career}</h2>
         {experience.map(({ data: e }) => (
           <div class="row"><b>{e.company}</b><span>{e.role[lang]}</span><small>{e.period[lang]}</small></div>
         ))}
       </section>
 
-      <section class="app app-list" data-app="stack" aria-label={c.ui.stack} hidden>
+      <section class="app app-list" data-app="stack" data-name="Stack" aria-label={c.ui.stack} hidden>
         <h2>{c.ui.stack}</h2>
         {c.skills.map((g) => <div class="row"><b>{g.group}</b><span>{g.items.join(', ')}</span></div>)}
       </section>
 
-      <section class="app app-coffee" data-app="coffee" aria-label={c.ui.coffee} hidden>
+      <section class="app app-coffee" data-app="coffee" data-name="Coffee" aria-label={c.ui.coffee} hidden>
         <span class="w-liquid" data-coffee-fill></span>
         <b data-coffee-pct>60%</b>
         <p>{c.ui.coffeeNote}</p>
@@ -206,7 +206,7 @@ const building = c.now.items[1];
         home.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.9)', opacity: 0.35 }], timing),
       ];
       if (from.matches(':focus')) bar.focus({ preventScroll: true });
-      tell('open', { app: id, ms: timing.duration });
+      tell('open', { app: id, name: app.dataset.name, ms: timing.duration });
     };
 
     const goHome = () => {
