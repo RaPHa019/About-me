@@ -1,40 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Device from './Device.astro';
-import Editor from './Editor.astro';
-import Phone from './Phone.astro';
+import Story from './Story.astro';
 import { SITE, href, asset, type Lang } from '../site';
-import { getProfile, getProjects, getExperience } from '../content';
+import { getProfile, getExperience } from '../content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 
 const c = await getProfile(lang);
-const projects = await getProjects(lang);
 const experience = await getExperience();
 ---
 
 <Base lang={lang} title={c.title} description={c.description} altHref={href(other, '/')}>
-  <section class="hero">
-    <h1>
-      <span class="sr">{SITE.name}</span>
-      {SITE.name.split(' ').map((word, i) => (
-        <span class="word" aria-hidden="true" data-word>{[...word].map((l) => <span>{l}</span>)}{i === 1 && <i class="caret"></i>}</span>
-      ))}
-    </h1>
-    <div class="hero-text">
-      <p class="lead">{c.tagline}</p>
-      <div class="actions">
-        <a class="btn solid" href="#work">{c.ui.seeWork}</a>
-        <a class="btn" href="#contact">{c.ui.write}</a>
-      </div>
-    </div>
-    <Editor lang={lang} />
-    <div class="hero-phone">
-      <Device lang={lang} />
-    </div>
-  </section>
+  <Story lang={lang} />
 
   <section class="diff wrap">
     {c.proof.map((p) => (
@@ -42,55 +21,19 @@ const experience = await getExperience();
     ))}
   </section>
 
-  <section id="now" class="now wrap">
-    <div class="now-head">
-      <h2>{c.sections.now}</h2>
-      <p>{c.now.updatedLabel} <time datetime={c.now.updated}>{c.now.updated}</time></p>
-    </div>
-    <dl>
-      {c.now.items.map((it) => (
-        <div>
-          <dt>{it.k}</dt>
-          <dd>{it.href ? <a href={href(lang, it.href)}>{it.v}</a> : it.v}</dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <section id="work" class="work">
-    <h2 class="wrap">{c.sections.work}</h2>
-    {projects.map(({ data: p }) => (
-      <article class="panel" data-project={p.project}>
-        <div class="panel-in">
-          <div class="panel-text">
-            <h3>{p.name}</h3>
-            <p class="panel-meta">{p.year} · {p.status}</p>
-            <p class="panel-blurb">{p.blurb}</p>
-            <p class="panel-stack">{p.stack.join(', ')}</p>
-            <div class="actions">
-              <a class="btn solid" href={href(lang, `/projects/${p.project}/`)}>{c.ui.caseStudy}<span class="sr">: {p.name}</span></a>
-              {p.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr">: {p.name}</span></a>)}
-            </div>
-          </div>
-          <div class="fan">
-            {p.shots.slice(0, 3).map((s, i) => (
-              <Phone src={s.src} alt={s.alt} class={`fan-${i}`} style={i === 0 ? `view-transition-name:phone-${p.project}` : undefined} />
-            ))}
-          </div>
-        </div>
-      </article>
-    ))}
-  </section>
-
   <section id="about" class="about wrap">
     <img src={asset(SITE.photo)} alt={SITE.name} width="460" height="460" loading="lazy" />
-    <div>
-      <h2>{c.sections.about}</h2>
-      <p class="about-lead">{c.aboutLead}</p>
-      {c.aboutParagraphs.map((t) => <p>{t}</p>)}
-      <dl class="facts">
-        {c.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+    <div id="now">
+      <h2 class="about-lead">{c.aboutLead}</h2>
+      <dl>
+        {c.now.items.map((it) => (
+          <div>
+            <dt>{it.k}</dt>
+            <dd>{it.href ? <a href={href(lang, it.href)}>{it.v}</a> : it.v}</dd>
+          </div>
+        ))}
       </dl>
+      <p class="stamp">{c.now.updatedLabel} <time datetime={c.now.updated}>{c.now.updated}</time></p>
     </div>
   </section>
 
@@ -110,20 +53,11 @@ const experience = await getExperience();
   </section>
 
   <section class="tools wrap">
-    {c.skills.map((g) => (
-      <div>
-        <h3>{g.group}</h3>
-        <ul>{g.items.map((it) => <li>{it}</li>)}</ul>
-      </div>
-    ))}
-    <div>
-      <h3>{c.sections.languages}</h3>
-      <ul>{c.languages.map((l) => <li>{l.lang}: {l.level}</li>)}</ul>
-    </div>
-    <div>
-      <h3>{c.sections.education}</h3>
-      <ul>{c.education.map((e) => <li>{e.school}, {e.period}<br />{e.degree}</li>)}</ul>
-    </div>
+    <dl>
+      {c.skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
+      <div><dt>{c.sections.languages}</dt><dd>{c.languages.map((l) => `${l.lang} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
+      <div><dt>{c.sections.education}</dt><dd>{c.education.map((e) => `${e.degree}, ${e.school}, ${e.period}`).join('; ')}</dd></div>
+    </dl>
   </section>
 
   <section id="contact" class="contact">

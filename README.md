@@ -23,11 +23,11 @@ npm run check    # type-check .astro and content
 
 ## Design
 
-- Each project is a colour field: `[data-project='<slug>']` in `src/styles/global.css`. A new project needs its own line.
-- The phone in the hero is `src/components/Device.astro`. Its apps come from the same content files.
-- The code beside it is `src/components/Editor.astro`. The two talk through `phone:do` (code asks) and `phone:did` (phone reports).
-- `--accent` starts orange; the visitor can change it from the code. "Layout bounds" in the top bar outlines every box, as in Android's developer options.
-- `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the hero changes.
+- One phone carries the home page (`src/components/Story.astro`): it stays pinned while each project opens on it and floods the page with its colour.
+- Project colours live in `src/styles/global.css`, in `[data-project='<slug>']`. A fourth project also needs its step in the `.story[data-step]` rules.
+- The phone is `src/components/Device.astro`; the line of code is `src/components/Code.astro`. They talk through `phone:do` (asks) and `phone:did` (reports).
+- `--accent` starts orange; the visitor can change it from the line of code. "Layout bounds" in the top bar outlines every box, as in Android's developer options.
+- `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the first screen changes.
 
 ## Deploy
 

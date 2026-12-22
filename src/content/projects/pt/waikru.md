@@ -8,6 +8,7 @@ status: Na App Store
 role: Founder · KMP Engineer
 category: Multiplataforma · Esporte
 stack: [Kotlin Multiplatform, Compose Multiplatform, Ktor, PostgreSQL]
+hook: O professor de Muay Thai registra a aula. O app faz o resto.
 blurb: O app do professor de Muay Thai, e também o do aluno. O professor registra a aula que aconteceu (quem veio, quanto rendeu) e o caixa sai dela; o aluno declara o treino e o professor confirma. Uma UI em Compose para Android e iOS, com backend próprio em Kotlin.
 icon: img/waikru/icon.webp
 shots:

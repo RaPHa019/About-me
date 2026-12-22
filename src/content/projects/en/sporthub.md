@@ -1,13 +1,14 @@
 ---
 lang: en
 project: sporthub
-order: 2
+order: 3
 name: SportHub
 year: "2026"
 status: In development
 role: Founder · Full-stack Mobile
 category: Social · Sport
 stack: [React Native, Expo, TypeScript, Supabase]
+hook: Find a court, see who’s there, join the game.
 blurb: Location-based sports community. Register the spots where you play, see who’s nearby, create or join pickup games and check in when you show up.
 shots:
   - { src: img/sporthub/01-mapa.webp, alt: "Nearby spots on the map" }

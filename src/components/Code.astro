@@ -1,0 +1,53 @@
+---
+// The phone's state as one live line of code. It is wired both ways: clicking a value changes the
+// phone, and whatever happens on the phone (a tap, the scroll) changes the line.
+import type { Lang } from '../site';
+import { getProfile } from '../content';
+
+interface Props { lang: Lang }
+const c = await getProfile(Astro.props.lang);
+---
+
+<p class="code" data-code>
+  <span><i>Phone</i>(accent = <button type="button" data-set="accent" aria-label={c.ui.accent}><s></s><b data-v="accent">0xFFFF4A1C</b></button>,</span>
+  <span>coffee = <button type="button" data-set="coffee" aria-label={c.ui.refill}><b data-v="coffee">0.60f</b></button>,</span>
+  <span>open = <button type="button" data-set="open" aria-label={c.ui.open}><b data-v="open">null</b></button>)</span>
+</p>
+
+<script>
+  const code = document.querySelector<HTMLElement>('[data-code]');
+  if (code) {
+    const put = (key: string, text: string) => {
+      const el = code.querySelector<HTMLElement>(`[data-v="${key}"]`);
+      if (!el || el.textContent === text) return;
+      el.textContent = text;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.animate([{ background: 'var(--on)', color: 'var(--field)' }, {}], { duration: 700, easing: 'ease-out' });
+      }
+    };
+    const ACCENTS = ['FF4A1C', 'E8B04B', '3DDC84', '5AA2FF', 'FF6FA3'];
+    let accent = 0;
+    let openApp: string | null = null;
+    const phone = (type: string, app?: string) => document.dispatchEvent(new CustomEvent('phone:do', { detail: { type, app } }));
+
+    const actions: Record<string, () => void> = {
+      accent: () => {
+        accent = (accent + 1) % ACCENTS.length;
+        document.documentElement.style.setProperty('--accent', `#${ACCENTS[accent]}`);
+        put('accent', `0xFF${ACCENTS[accent]}`);
+      },
+      coffee: () => phone('refill'),
+      open: () => (openApp ? phone('home') : phone('open', 'waikru')),
+    };
+    code.querySelectorAll<HTMLElement>('[data-set]').forEach((el) => el.addEventListener('click', () => actions[el.dataset.set ?? '']?.()));
+
+    document.addEventListener('phone:did', (ev) => {
+      const { type, name, level } = (ev as CustomEvent).detail;
+      if (type === 'coffee') put('coffee', `${level.toFixed(2)}f`);
+      if (type === 'open') openApp = name;
+      if (type === 'home') openApp = null;
+      if (type !== 'coffee') put('open', openApp ? `App.${openApp}` : 'null');
+    });
+    phone('sync');
+  }
+</script>

@@ -3,24 +3,13 @@ lang: pt
 title: Raphael Benzecry — Engenheiro Mobile Sênior
 description: Senior Mobile Engineer com 6+ anos construindo apps escaláveis em fintech, logística e produtos digitais de alto volume.
 city: Campinas, SP — Brasil
-tagline: Sou engenheiro mobile sênior. Desenho, construo e publico apps iOS e Android, da primeira tela até a loja.
+tagline: "Engenheiro mobile sênior. Desenho, construo e publico apps para iOS e Android."
 sections:
-  work: O que eu construí
-  about: Sobre
   experience: Experiência
   education: Educação
   languages: Idiomas
   contact: Vamos conversar
-  now: Agora
-aboutLead: Engenheiro mobile que pensa como product owner — e product owner que programa para entender o usuário.
-aboutParagraphs:
-  - Mindset orientado a produto, colaborando próximo com times de business, design e operações para entregar soluções mobile de impacto. Forte em arquitetura híbrida/nativa escalável.
-  - "Experiência abrangente: definição de arquitetura, evolução de produto, otimização de performance, design systems, modularização e developer experience."
-facts:
-  - { k: Trabalho, v: "@ PicPay · módulo Business Cards" }
-  - { k: Favoritos, v: Muay Thai · KMP · SwiftUI }
-  - { k: Mora em, v: "Campinas, SP — Brasil" }
-  - { k: Experiência, v: 6+ anos em mobile }
+aboutLead: Penso como product owner, e programo para entender o usuário.
 skills:
   - { group: Mobile, items: [React Native, Swift / SwiftUI, Kotlin / Compose, Kotlin Multiplatform] }
   - { group: Arquitetura, items: [Clean Architecture, Modularização, Micro-Apps, Design Patterns, Design Systems] }
@@ -32,7 +21,6 @@ languages:
   - { lang: Português, level: Nativo }
   - { lang: Inglês, level: Avançado · Profissional }
 now:
-  title: O que eu estou fazendo agora
   updated: "2026-11-28"
   updatedLabel: atualizado em
   items:
@@ -58,8 +46,6 @@ ui:
   copy: Copiar e-mail
   copied: Copiado
   caseStudy: Ler o estudo de caso
-  store: App Store
-  nextScreen: Próxima tela
   home: Ir para a tela inicial
   refill: Encher
   coffee: Café
@@ -70,12 +56,9 @@ ui:
   demo: Telas reais do app, com dados de demonstração.
   nextProject: Próximo projeto
   allProjects: Todos os projetos
-  editor:
-    label: Código conectado ao celular
-    hint: clique num valor
-    accent: Trocar a cor de destaque
-    open: Abrir ou fechar um app no celular
-    bounds: Mostrar limites do layout
+  accent: Trocar a cor de destaque
+  open: Abrir ou fechar um app no celular
+  bounds: Mostrar limites do layout
 caseStudy:
   role: Papel
   year: Ano
