@@ -1,9 +1,9 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/jetbrains-mono/index.css';
+// The whole site lives in a window that the visitor can resize. Below 900px of screen there is no
+// room for that, and the window is simply the page.
+import '@fontsource-variable/roboto-flex/wdth.css';
 import '../styles/global.css';
-import mono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
-import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import flex from '@fontsource-variable/roboto-flex/files/roboto-flex-latin-wdth-normal.woff2?url';
 import { SITE, href, asset, type Lang } from '../site';
 import { getProfile, buildInfo } from '../content';
 
@@ -21,13 +21,14 @@ const c = await getProfile(lang);
 const build = buildInfo();
 const abs = (path: string) => new URL(path, Astro.site).href;
 const home = href(lang, '/');
+const sizes = [['watch', 198], ['phone', 402], ['tablet', 834], ['full', 0]] as const;
 ---
 
 <!doctype html>
-<html lang={lang === 'pt' ? 'pt-BR' : 'en'} data-theme="dark">
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'} data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
@@ -36,91 +37,78 @@ const home = href(lang, '/');
     <meta property="og:url" content={abs(Astro.url.pathname)} />
     <meta property="og:image" content={abs(asset('og.jpg'))} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#12100c" />
+    <meta name="theme-color" content="#2f45ff" />
     <link rel="canonical" href={abs(Astro.url.pathname)} />
     <link rel="alternate" hreflang={other === 'pt' ? 'pt-BR' : 'en'} href={abs(altHref)} />
     <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
-    <link rel="preload" as="font" type="font/woff2" href={archivo} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={flex} crossorigin />
     <script is:inline>
-      // Runs before paint so a saved theme never flashes. Dark is the default.
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-      } catch (e) {}
+      // Before paint: the saved theme and size, so neither flashes.
+      (function (r) {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') r.dataset.theme = t;
+        } catch (e) {}
+        if (innerWidth >= 900) {
+          r.classList.add('framed');
+          r.style.setProperty('--win-w', innerWidth - 32 + 'px');
+          r.style.setProperty('--win-h', innerHeight - 66 + 'px');
+        }
+      })(document.documentElement);
     </script>
   </head>
   <body>
     <a class="skip" href="#main">{c.ui.skip}</a>
-    <header class="bar">
-      <a class="bar-name" href={home}>raphael<span>.benzecry()</span></a>
-      <nav>
-        <a href={`${home}#work`}>{c.ui.menu.work}</a>
-        <a href={`${home}#experience`}>{c.ui.menu.experience}</a>
-        <a href={`${home}#contact`}>{c.ui.menu.contact}</a>
-      </nav>
-      <div class="bar-tools">
-        <a href={altHref} hreflang={other} aria-label={lang === 'pt' ? 'Read in English' : 'Ler em português'}>{other.toUpperCase()}</a>
-        <button type="button" data-bounds-toggle aria-pressed="false" aria-label={c.ui.bounds} title={c.ui.bounds}>
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M8.500 8.500h7v7h-7z" />
-          </svg>
-        </button>
-        <button type="button" data-theme-toggle aria-label={c.ui.theme}>
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
-            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
-          </svg>
-        </button>
+
+    <div class="ruler" data-ruler>
+      <a href={home}>{SITE.name}</a>
+      <p><output data-width></output> <span data-drag>{c.ui.drag}</span></p>
+      {sizes.map(([name, w]) => <button type="button" data-size={w} style={w ? `--at:${w / 2}px` : undefined}>{c.ui[name]}</button>)}
+    </div>
+
+    <div class="win" data-win>
+      <div class="view" data-view>
+        <header class="bar">
+          <nav>
+            <a href={`${home}#work`}>{c.ui.menu.work}</a>
+            <a href={`${home}#experience`}>{c.ui.menu.experience}</a>
+            <a href={`${home}#contact`}>{c.ui.menu.contact}</a>
+          </nav>
+          <a class="to" href={altHref} hreflang={other} aria-label={lang === 'pt' ? 'Read in English' : 'Ler em português'}>{other.toUpperCase()}</a>
+          <button type="button" class="to" data-theme-toggle aria-label={c.ui.day} title={c.ui.day}>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" /></svg>
+          </button>
+        </header>
+
+        <main id="main"><slot /></main>
+
+        <footer class="foot">
+          <span>© {build.date.slice(0, 4)} {SITE.name}</span>
+          <span>{c.footer}</span>
+          <span>build {build.sha} · {build.date}</span>
+        </footer>
       </div>
-    </header>
 
-    <main id="main"><slot /></main>
+      <div class="status" aria-hidden="true"><b data-clock>9:41</b><i></i><svg viewBox="0 0 52 14" fill="currentColor"><path d="M0 4.500C5.500-.8 12.500-.8 18 4.500l-2 2.200c-4.300-4-9.700-4-14 0zM4 8.400c3-2.700 7-2.700 10 0l-5 5.300z" /><rect x="26.500" y="1.500" width="21" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".5" /><rect x="28" y="3" width="18" height="8" rx="2" /></svg></div>
 
-    <footer class="foot">
-      <span>© {build.date.slice(0, 4)} {SITE.name}</span>
-      <span>{c.footer}</span>
-      <span>build {build.sha} · {build.date}</span>
-    </footer>
+      <nav class="tabs" aria-label={SITE.name}>
+        <a href={`${home}#top`} data-tab="top"><svg viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500V20h-6v-5H9v5H3z" /></svg>{c.ui.start}</a>
+        <a href={`${home}#work`} data-tab="work"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></svg>{c.ui.menu.work}</a>
+        <a href={`${home}#experience`} data-tab="experience"><svg viewBox="0 0 24 24"><path d="M9 7V4h6v3h6v13H3V7zM11 6v1h2V6z" /></svg>{c.ui.menu.experience}</a>
+        <a href={`${home}#contact`} data-tab="contact"><svg viewBox="0 0 24 24"><path d="M3 5h18v12H12l-5 4v-4H3z" /></svg>{c.ui.menu.contact}</a>
+      </nav>
+
+      <button type="button" class="watch" data-watch aria-label={c.ui.tapWatch}>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" pathLength="60" /><path data-hand="h" d="M50 50V27" /><path data-hand="m" d="M50 50V13" /><path data-hand="s" d="M50 58V9" /></svg>
+        <b>RB</b>
+      </button>
+    </div>
+
+    <div class="edge" data-edge="-1" aria-hidden="true"><i></i></div>
+    <div class="edge" data-edge="1" role="slider" tabindex="0" aria-label={c.ui.size} aria-valuemin="198" aria-valuemax="3000" aria-valuenow="1200"><i></i></div>
 
     <script>
-      const root = document.documentElement;
-      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem('theme', next);
-        } catch {}
-      });
-
-      // "Show layout bounds", the Android developer option, on this very page: every box gets an
-      // outline, and the one under the pointer shows its real size.
-      const toggle = document.querySelector('[data-bounds-toggle]');
-      const tip = document.createElement('div');
-      tip.className = 'bounds-tip';
-      tip.setAttribute('aria-hidden', 'true');
-      const measure = (e: PointerEvent) => {
-        const el = e.target as Element;
-        const { width, height } = el.getBoundingClientRect();
-        tip.textContent = `${el.localName} ${Math.round(width)} × ${Math.round(height)}`;
-        tip.style.translate = `${Math.min(e.clientX + 14, innerWidth - 190)}px ${Math.min(e.clientY + 18, innerHeight - 40)}px`;
-      };
-      const flip = () => {
-        const on = !('bounds' in root.dataset);
-        if (on) {
-          root.dataset.bounds = '';
-          document.body.append(tip);
-          addEventListener('pointermove', measure);
-        } else {
-          delete root.dataset.bounds;
-          tip.remove();
-          removeEventListener('pointermove', measure);
-        }
-        toggle?.setAttribute('aria-pressed', String(on));
-        document.dispatchEvent(new CustomEvent('bounds:did', { detail: on }));
-      };
-      toggle?.addEventListener('click', flip);
-      document.addEventListener('bounds:toggle', flip);
+      import '../window';
     </script>
   </body>
 </html>

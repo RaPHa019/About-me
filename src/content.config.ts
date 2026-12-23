@@ -67,16 +67,14 @@ const profile = defineCollection({
     contactBlurb: z.string(),
     contactHello: z.string(),
     footer: z.string(),
-    /** The lines under the hero, drawn as a diff: `+` numbers are additions. Only facts that are already in experience/ or projects/. */
+    /** The lines under the hero. Only facts that are already in experience/ or projects/. */
     proof: z.array(z.object({ n: z.string(), t: z.string() })),
     ui: z.object({
       menu: z.object({ work: z.string(), experience: z.string(), contact: z.string() }),
-      theme: z.string(), skip: z.string(), phone: z.string(), seeWork: z.string(),
-      write: z.string(), copy: z.string(), copied: z.string(), caseStudy: z.string(),
-      home: z.string(), refill: z.string(), coffee: z.string(),
-      coffeeNote: z.string(), career: z.string(), stack: z.string(), screens: z.string(), demo: z.string(),
-      nextProject: z.string(), allProjects: z.string(),
-      accent: z.string(), open: z.string(), bounds: z.string(),
+      skip: z.string(), seeWork: z.string(), write: z.string(), copy: z.string(), copied: z.string(),
+      caseStudy: z.string(), screens: z.string(), demo: z.string(), nextProject: z.string(), allProjects: z.string(),
+      start: z.string(), day: z.string(), size: z.string(), drag: z.string(), tapWatch: z.string(),
+      watch: z.string(), phone: z.string(), tablet: z.string(), full: z.string(),
     }),
     caseStudy: z.object({ role: z.string(), year: z.string(), status: z.string(), stack: z.string() }),
   }),

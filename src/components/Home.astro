@@ -1,59 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
-import Story from './Story.astro';
+import Phone from './Phone.astro';
 import { SITE, href, asset, type Lang } from '../site';
-import { getProfile, getExperience } from '../content';
+import { getProfile, getProjects, getExperience } from '../content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 
 const c = await getProfile(lang);
+const projects = await getProjects(lang);
 const experience = await getExperience();
 ---
 
 <Base lang={lang} title={c.title} description={c.description} altHref={href(other, '/')}>
-  <Story lang={lang} />
+  <section class="hero" id="top" data-intro>
+    <h1 aria-label={SITE.name}>
+      {SITE.name.split(' ').map((w) => <span aria-hidden="true"><b data-fit="900" data-share=".34">{w}</b></span>)}
+    </h1>
+    <div class="hero-row">
+      <p class="lead">{c.tagline}</p>
+      <div class="actions">
+        <a class="btn solid" href="#work">{c.ui.seeWork}</a>
+        <a class="btn" href="#contact">{c.ui.write}</a>
+      </div>
+    </div>
+  </section>
 
-  <section class="diff wrap">
-    {c.proof.map((p) => (
-      <p class:list={{ add: p.n.startsWith('+') }}><b>{p.n}</b><span>{p.t}</span></p>
+  <section id="work" class="work">
+    {projects.map(({ data: p }) => (
+      <article class="card" data-project={p.project} style={`view-transition-name:card-${p.project}`}>
+        {p.project === 'sporthub' && <img class="court" src={asset('img/sporthub/court.webp')} alt="" width="1170" height="780" loading="lazy" />}
+        <div class="card-copy">
+          <h2><b data-fit="190">{p.name}</b></h2>
+          <p class="lead">{p.hook}</p>
+          <p class="card-meta">{p.status}</p>
+          <div class="actions">
+            <a class="btn solid main" href={href(lang, `/projects/${p.project}/`)}>{c.ui.caseStudy}<span class="sr">: {p.name}</span></a>
+            {p.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr">: {p.name}</span></a>)}
+          </div>
+        </div>
+        <div class="fan">
+          {p.shots.slice(0, 3).map((s) => <Phone src={s.src} alt={s.alt} />)}
+        </div>
+      </article>
     ))}
   </section>
 
-  <section id="about" class="about wrap">
+  <section class="proof">
+    {c.proof.map((p) => <p><span class="n"><b data-fit="124" data-per=".42">{p.n}</b></span><span>{p.t}</span></p>)}
+  </section>
+
+  <section class="about">
     <img src={asset(SITE.photo)} alt={SITE.name} width="460" height="460" loading="lazy" />
-    <div id="now">
+    <div>
       <h2 class="about-lead">{c.aboutLead}</h2>
       <dl>
         {c.now.items.map((it) => (
-          <div>
-            <dt>{it.k}</dt>
-            <dd>{it.href ? <a href={href(lang, it.href)}>{it.v}</a> : it.v}</dd>
-          </div>
+          <div><dt>{it.k}</dt><dd>{it.href ? <a href={href(lang, it.href)}>{it.v}</a> : it.v}</dd></div>
         ))}
       </dl>
       <p class="stamp">{c.now.updatedLabel} <time datetime={c.now.updated}>{c.now.updated}</time></p>
     </div>
   </section>
 
-  <section id="experience" class="exp wrap">
+  <section id="experience" class="exp">
     <h2>{c.sections.experience}</h2>
-    {experience.map(({ data: e }, i) => (
-      <details name="job" open={i === 0}>
-        <summary>
-          <h3>{e.company}</h3>
-          <span>{e.role[lang]}</span>
-          <span>{e.period[lang]}</span>
-          <i aria-hidden="true"></i>
-        </summary>
-        <ul>{e.bullets[lang].map((b) => <li>{b}</li>)}</ul>
-      </details>
-    ))}
-  </section>
-
-  <section class="tools wrap">
-    <dl>
+    <div class="list">
+      {experience.map(({ data: e }, i) => (
+        <details name="job" open={i === 0}>
+          <summary>
+            <h3>{e.company}</h3>
+            <span>{e.role[lang]}</span>
+            <span>{e.period[lang]}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7" /></svg>
+          </summary>
+          <ul>{e.bullets[lang].map((b) => <li>{b}</li>)}</ul>
+        </details>
+      ))}
+    </div>
+    <dl class="list tools">
       {c.skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
       <div><dt>{c.sections.languages}</dt><dd>{c.languages.map((l) => `${l.lang} (${l.level.toLowerCase()})`).join(', ')}</dd></div>
       <div><dt>{c.sections.education}</dt><dd>{c.education.map((e) => `${e.degree}, ${e.school}, ${e.period}`).join('; ')}</dd></div>
@@ -62,7 +88,7 @@ const experience = await getExperience();
 
   <section id="contact" class="contact">
     <p class="lead">{c.contactHello}</p>
-    <h2>{c.sections.contact}</h2>
+    <h2><b data-fit="420">{c.sections.contact}</b></h2>
     <p>{c.contactBlurb}</p>
     <div class="actions">
       <a class="btn solid" href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -73,41 +99,6 @@ const experience = await getExperience();
   </section>
 
   <script>
-    // The name reacts to the pointer: letters near it get lighter. The font is monospaced, so
-    // the weight changes and the line never moves.
-    const h1 = document.querySelector<HTMLElement>('.hero h1');
-    if (h1 && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-      const letters = [...h1.querySelectorAll<HTMLElement>('[data-word] > span')];
-      const REST = 800;
-      const weight = letters.map(() => REST);
-      let target = letters.map(() => REST);
-      let frame = 0;
-      const step = () => {
-        let moving = false;
-        letters.forEach((l, i) => {
-          const gap = target[i]! - weight[i]!;
-          if (Math.abs(gap) < 1) return;
-          moving = true;
-          weight[i]! += gap * 0.14;
-          l.style.fontWeight = String(Math.round(weight[i]!));
-        });
-        frame = moving ? requestAnimationFrame(step) : 0;
-      };
-      const run = () => (frame ||= requestAnimationFrame(step));
-      h1.addEventListener('pointermove', (e) => {
-        target = letters.map((l) => {
-          const b = l.getBoundingClientRect();
-          const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
-          return REST - 700 * Math.max(0, 1 - d / (b.height * 1.5));
-        });
-        run();
-      });
-      h1.addEventListener('pointerleave', () => {
-        target = letters.map(() => REST);
-        run();
-      });
-    }
-
     const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
     copy?.addEventListener('click', async () => {
       const label = copy.querySelector('span');

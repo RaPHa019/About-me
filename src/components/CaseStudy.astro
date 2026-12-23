@@ -18,10 +18,10 @@ const { Content } = await render(entry);
 
 <Base lang={lang} title={`${p.name} — ${c.title}`} description={p.blurb} altHref={href(other, `/projects/${p.project}/`)}>
   <article>
-    <header class="case-head" data-project={p.project}>
+    <header class="case-head" data-project={p.project} style={`view-transition-name:card-${p.project}`}>
       <div class="case-title">
         {p.icon && <img src={asset(p.icon)} alt="" width="96" height="96" />}
-        <h1>{p.name}</h1>
+        <h1><b data-fit="260">{p.name}</b></h1>
       </div>
       <p class="lead">{p.blurb}</p>
       <div class="actions">
@@ -31,7 +31,7 @@ const { Content } = await render(entry);
       <div class="gallery" role="region" aria-label={c.ui.screens} tabindex="0">
         {p.shots.map((s, i) => (
           <figure>
-            <Phone src={s.src} alt={s.alt} eager={i < 3} style={i === 0 ? `view-transition-name:phone-${p.project}` : undefined} />
+            <Phone src={s.src} alt={s.alt} eager={i < 3} />
             <figcaption>{s.alt}</figcaption>
           </figure>
         ))}
@@ -39,7 +39,7 @@ const { Content } = await render(entry);
       <p class="case-note">{c.ui.demo}</p>
     </header>
 
-    <div class="case-body wrap">
+    <div class="case-body">
       <dl>
         <div><dt>{c.caseStudy.role}</dt><dd>{p.role}</dd></div>
         <div><dt>{c.caseStudy.year}</dt><dd>{p.year}</dd></div>
@@ -52,6 +52,6 @@ const { Content } = await render(entry);
 
   <a class="case-next" data-project={next.project} href={href(lang, `/projects/${next.project}/`)}>
     <span>{c.ui.nextProject}</span>
-    <b>{next.name}</b>
+    <span class="big"><b data-fit="260">{next.name}</b></span>
   </a>
 </Base>

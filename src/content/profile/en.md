@@ -38,27 +38,25 @@ proof:
   - { n: "+20%", t: "NPS at Neon, helped by performance and UX work" }
 ui:
   menu: { work: Projects, experience: Experience, contact: Contact }
-  theme: Switch between light and dark
   skip: Skip to content
-  phone: A working phone. Tap an app to open it.
   seeWork: See the projects
   write: Write to me
   copy: Copy email
   copied: Copied
   caseStudy: Read the case study
-  home: Go to the home screen
-  refill: Refill
-  coffee: Coffee
-  coffeeNote: It runs out over the day, like mine.
-  career: Career
-  stack: Stack
   screens: Screens
   demo: Real screens from the app, with demo data.
   nextProject: Next project
   allProjects: All projects
-  accent: Change the accent colour
-  open: Open or close an app on the phone
-  bounds: Show layout bounds
+  start: Home
+  day: "Switch between light and dark"
+  size: "Width of the site"
+  drag: "Drag the edge. Everything fits."
+  tapWatch: "Back to the phone"
+  watch: "Watch"
+  phone: "Phone"
+  tablet: "Tablet"
+  full: "Full"
 caseStudy:
   role: Role
   year: Year

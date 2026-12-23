@@ -23,10 +23,11 @@ npm run check    # type-check .astro and content
 
 ## Design
 
-- One phone carries the home page (`src/components/Story.astro`): it stays pinned while each project opens on it and floods the page with its colour.
-- Project colours live in `src/styles/global.css`, in `[data-project='<slug>']`. A fourth project also needs its step in the `.story[data-step]` rules.
-- The phone is `src/components/Device.astro`; the line of code is `src/components/Code.astro`. They talk through `phone:do` (asks) and `phone:did` (reports).
-- `--accent` starts orange; the visitor can change it from the line of code. "Layout bounds" in the top bar outlines every box, as in Android's developer options.
+- The whole site lives in a window the visitor can resize by dragging its edges (`src/window.ts`). At phone width it becomes an app with a tab bar; at watch width, a watch face. Below 900px of screen there is no window: the page is the phone version.
+- Layout answers to the window, never the screen: use `@container win`, not `@media`.
+- `[data-fit]` text always touches both sides. The width axis of Roboto Flex is solved for each line; the number is the largest size in pixels.
+- The first visit of a session opens as a phone and stretches to the full screen. "Reduce motion" skips it.
+- Project colours live in `[data-project='<slug>']`, in `src/styles/global.css`.
 - `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the first screen changes.
 
 ## Deploy
