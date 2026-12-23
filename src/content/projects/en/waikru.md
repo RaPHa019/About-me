@@ -9,6 +9,7 @@ role: Founder · KMP Engineer
 category: Multiplatform · Sport
 stack: [Kotlin Multiplatform, Compose Multiplatform, Ktor, PostgreSQL]
 hook: The Muay Thai teacher logs the class. The app does the rest.
+toy: Kick the bag
 blurb: The Muay Thai teacher’s app — and the student’s too. The teacher logs the class that happened (who came, what it earned) and the cash summary comes out of it; the student declares a training session and the teacher confirms it. One Compose UI for Android and iOS, on its own Kotlin backend.
 icon: img/waikru/icon.webp
 shots:

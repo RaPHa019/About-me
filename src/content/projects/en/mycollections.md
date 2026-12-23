@@ -1,7 +1,7 @@
 ---
 lang: en
 project: mycollections
-order: 2
+order: 3
 name: MyCollections
 year: "2025"
 status: Published on the App Store
@@ -9,6 +9,7 @@ role: Solo Developer · iOS
 category: iOS · Product
 stack: [SwiftUI, Core Data, MVVM]
 hook: Books, movies, vinyl. Every collection in one place.
+toy: Change the record
 blurb: Native iOS app to create, organize and manage personal collections — books, movies, games or anything else. Grid and list views, photos and documents attached to each item, local persistence with Core Data.
 icon: img/mycollections/icon.webp
 shots:

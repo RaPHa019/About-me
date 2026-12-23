@@ -21,6 +21,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     /** One line for the home page; `blurb` opens the case study. */
     hook: z.string(),
+    /** What the project's toy does in the 3D scene, as a button. */
+    toy: z.string(),
     blurb: z.string(),
     /** App icon in public/, e.g. img/waikru/icon.webp. Without it a letter tile is drawn. */
     icon: z.string().optional(),
@@ -67,16 +69,13 @@ const profile = defineCollection({
     contactBlurb: z.string(),
     contactHello: z.string(),
     footer: z.string(),
-    /** The lines under the hero, drawn as a diff: `+` numbers are additions. Only facts that are already in experience/ or projects/. */
+    /** The lines under the hero, drawn as a scoreboard. Only facts that are already in experience/ or projects/. */
     proof: z.array(z.object({ n: z.string(), t: z.string() })),
     ui: z.object({
       menu: z.object({ work: z.string(), experience: z.string(), contact: z.string() }),
-      theme: z.string(), skip: z.string(), phone: z.string(), seeWork: z.string(),
-      write: z.string(), copy: z.string(), copied: z.string(), caseStudy: z.string(),
-      home: z.string(), refill: z.string(), coffee: z.string(),
-      coffeeNote: z.string(), career: z.string(), stack: z.string(), screens: z.string(), demo: z.string(),
-      nextProject: z.string(), allProjects: z.string(),
-      accent: z.string(), open: z.string(), bounds: z.string(),
+      skip: z.string(), seeWork: z.string(), write: z.string(), copy: z.string(), copied: z.string(),
+      caseStudy: z.string(), screens: z.string(), demo: z.string(), nextProject: z.string(), allProjects: z.string(),
+      day: z.string(), ball: z.string(), hint: z.string(), score: z.string(), numbers: z.string(),
     }),
     caseStudy: z.object({ role: z.string(), year: z.string(), status: z.string(), stack: z.string() }),
   }),

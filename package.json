@@ -14,12 +14,13 @@
   },
   "dependencies": {
     "@fontsource-variable/archivo": "5.3.1",
-    "@fontsource-variable/jetbrains-mono": "5.3.1",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.7",
+    "@types/three": "^0.180.0",
     "typescript": "^5.9.3"
   }
 }

@@ -23,10 +23,11 @@ npm run check    # type-check .astro and content
 
 ## Design
 
-- One phone carries the home page (`src/components/Story.astro`): it stays pinned while each project opens on it and floods the page with its colour.
-- Project colours live in `src/styles/global.css`, in `[data-project='<slug>']`. A fourth project also needs its step in the `.story[data-step]` rules.
-- The phone is `src/components/Device.astro`; the line of code is `src/components/Code.astro`. They talk through `phone:do` (asks) and `phone:did` (reports).
-- `--accent` starts orange; the visitor can change it from the line of code. "Layout bounds" in the top bar outlines every box, as in Android's developer options.
+- The home page is one flight over a city, drawn with [three.js](https://threejs.org) (`src/scene/`). `world.ts` owns the camera, light and ball; `venues.ts` the four places; `city.ts` the city; `kit.ts` the phone and small parts.
+- The page's scroll says where the camera is (`src/components/Story.astro`). The copy is plain HTML on top. Without WebGL or JavaScript it becomes a page of screenshots (`.story.flat`).
+- A fourth project needs its own place in `venues.ts` and a position in `at` (`world.ts`).
+- The switch in the top bar turns day into night, in the scene and on the page.
+- Nothing is drawn while the scene is off screen or the tab is hidden. With "reduce motion" on, the camera cuts instead of flying.
 - `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the first screen changes.
 
 ## Deploy

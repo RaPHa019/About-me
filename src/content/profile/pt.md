@@ -38,27 +38,21 @@ proof:
   - { n: "+20%", t: "de NPS no Neon, com ajuda do trabalho em performance e UX" }
 ui:
   menu: { work: Projetos, experience: Experiência, contact: Contato }
-  theme: Alternar entre claro e escuro
   skip: Pular para o conteúdo
-  phone: Um celular que funciona. Toque num app para abrir.
   seeWork: Ver os projetos
   write: Falar comigo
   copy: Copiar e-mail
   copied: Copiado
   caseStudy: Ler o estudo de caso
-  home: Ir para a tela inicial
-  refill: Encher
-  coffee: Café
-  coffeeNote: Acaba ao longo do dia, igual ao meu.
-  career: Carreira
-  stack: Stack
   screens: Telas
   demo: Telas reais do app, com dados de demonstração.
   nextProject: Próximo projeto
   allProjects: Todos os projetos
-  accent: Trocar a cor de destaque
-  open: Abrir ou fechar um app no celular
-  bounds: Mostrar limites do layout
+  day: "Trocar o dia pela noite"
+  ball: "Arremessar: puxe a bola e solte"
+  hint: "Puxe a bola para trás e solte"
+  score: "na cesta"
+  numbers: "Temporada até aqui"
 caseStudy:
   role: Papel
   year: Ano

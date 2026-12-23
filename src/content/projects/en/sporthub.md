@@ -1,7 +1,7 @@
 ---
 lang: en
 project: sporthub
-order: 3
+order: 2
 name: SportHub
 year: "2026"
 status: In development
@@ -9,13 +9,15 @@ role: Founder · Full-stack Mobile
 category: Social · Sport
 stack: [React Native, Expo, TypeScript, Supabase]
 hook: Find a court, see who’s there, join the game.
+toy: Spin the courts
 blurb: Location-based sports community. Register the spots where you play, see who’s nearby, create or join pickup games and check in when you show up.
+icon: img/sporthub/icon.webp
 shots:
-  - { src: img/sporthub/01-mapa.webp, alt: "Nearby spots on the map" }
-  - { src: img/sporthub/02-spot.webp, alt: "Spot details and who is there now" }
-  - { src: img/sporthub/03-eventos.webp, alt: "Events nearby" }
-  - { src: img/sporthub/04-pickup.webp, alt: "A pickup game" }
-  - { src: img/sporthub/05-perfil.webp, alt: "Profile, XP and check-ins" }
+  - { src: img/sporthub/01-mapa.webp, alt: "Courts nearby on the 3D map" }
+  - { src: img/sporthub/02-quadra.webp, alt: "A court and who is there now" }
+  - { src: img/sporthub/03-jogos.webp, alt: "Games near you" }
+  - { src: img/sporthub/04-jogo.webp, alt: "An open game with spots left" }
+  - { src: img/sporthub/05-perfil.webp, alt: "Profile, XP and courts played" }
 ---
 
 ## What it is
@@ -27,8 +29,8 @@ The MVP is one loop: **find a spot → create or join an event → show up → e
 
 ## The MVP
 
-- **Map:** nearby spots around your location, filtered by sport.
-- **Events:** pickup games tied to a spot (already built), and organized events next.
+- **Map:** a 3D city with the courts floating over it, filtered by sport.
+- **Games:** open games tied to a court, and organized events from clubs.
 - **Join:** browse events near you and join with one tap.
 - **Check-in:** confirmed by GPS proximity when you arrive.
 - **Profile:** favorite sports, level and event history.
