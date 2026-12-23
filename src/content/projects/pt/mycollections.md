@@ -1,7 +1,7 @@
 ---
 lang: pt
 project: mycollections
-order: 2
+order: 3
 name: MyCollections
 year: "2025"
 status: Publicado na App Store
