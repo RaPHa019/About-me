@@ -9,6 +9,7 @@ role: Founder · Full-stack Mobile
 category: Social · Sport
 stack: [React Native, Expo, TypeScript, Supabase]
 hook: Find a court, see who’s there, join the game.
+toy: Spin the courts
 blurb: Location-based sports community. Register the spots where you play, see who’s nearby, create or join pickup games and check in when you show up.
 icon: img/sporthub/icon.webp
 shots:

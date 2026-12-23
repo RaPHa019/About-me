@@ -9,6 +9,7 @@ role: Founder · Full-stack Mobile
 category: Social · Esporte
 stack: [React Native, Expo, TypeScript, Supabase]
 hook: Ache a quadra, veja quem está lá, entre no jogo.
+toy: Girar as quadras
 blurb: Comunidade esportiva baseada em localização. Cadastre os locais onde você joga, veja quem está por perto, crie ou entre numa pelada e faça check-in quando chegar.
 icon: img/sporthub/icon.webp
 shots:

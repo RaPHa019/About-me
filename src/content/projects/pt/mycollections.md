@@ -9,6 +9,7 @@ role: Solo Developer · iOS
 category: iOS · Produto
 stack: [SwiftUI, Core Data, MVVM]
 hook: Livros, filmes, vinis. Toda coleção num lugar só.
+toy: Trocar o disco
 blurb: App iOS nativo para criar, organizar e gerenciar coleções pessoais — livros, filmes, jogos ou qualquer outra coisa. Visualização em grade e em lista, fotos e documentos em cada item, persistência local com Core Data.
 icon: img/mycollections/icon.webp
 shots:

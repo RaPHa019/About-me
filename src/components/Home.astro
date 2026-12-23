@@ -15,10 +15,11 @@ const experience = await getExperience();
 <Base lang={lang} title={c.title} description={c.description} altHref={href(other, '/')}>
   <Story lang={lang} />
 
-  <section class="diff wrap">
-    {c.proof.map((p) => (
-      <p class:list={{ add: p.n.startsWith('+') }}><b>{p.n}</b><span>{p.t}</span></p>
-    ))}
+  <section class="board">
+    <h2>{c.ui.numbers}</h2>
+    <dl>
+      {c.proof.map((p) => <div><dt>{p.t}</dt><dd>{p.n}</dd></div>)}
+    </dl>
   </section>
 
   <section id="about" class="about wrap">
@@ -61,6 +62,10 @@ const experience = await getExperience();
   </section>
 
   <section id="contact" class="contact">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true">
+      <path d="M40 40h1520v820H40zM800 40v820M40 290h300v320H40M1560 290h-300v320h300M340 330a120 120 0 0 1 0 240M1260 330a120 120 0 0 0 0 240M40 110h150a340 340 0 0 1 0 680H40M1560 110h-150a340 340 0 0 0 0 680h150" />
+      <circle cx="800" cy="450" r="130" />
+    </svg>
     <p class="lead">{c.contactHello}</p>
     <h2>{c.sections.contact}</h2>
     <p>{c.contactBlurb}</p>
@@ -73,41 +78,6 @@ const experience = await getExperience();
   </section>
 
   <script>
-    // The name reacts to the pointer: letters near it get lighter. The font is monospaced, so
-    // the weight changes and the line never moves.
-    const h1 = document.querySelector<HTMLElement>('.hero h1');
-    if (h1 && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-      const letters = [...h1.querySelectorAll<HTMLElement>('[data-word] > span')];
-      const REST = 800;
-      const weight = letters.map(() => REST);
-      let target = letters.map(() => REST);
-      let frame = 0;
-      const step = () => {
-        let moving = false;
-        letters.forEach((l, i) => {
-          const gap = target[i]! - weight[i]!;
-          if (Math.abs(gap) < 1) return;
-          moving = true;
-          weight[i]! += gap * 0.14;
-          l.style.fontWeight = String(Math.round(weight[i]!));
-        });
-        frame = moving ? requestAnimationFrame(step) : 0;
-      };
-      const run = () => (frame ||= requestAnimationFrame(step));
-      h1.addEventListener('pointermove', (e) => {
-        target = letters.map((l) => {
-          const b = l.getBoundingClientRect();
-          const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
-          return REST - 700 * Math.max(0, 1 - d / (b.height * 1.5));
-        });
-        run();
-      });
-      h1.addEventListener('pointerleave', () => {
-        target = letters.map(() => REST);
-        run();
-      });
-    }
-
     const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
     copy?.addEventListener('click', async () => {
       const label = copy.querySelector('span');
