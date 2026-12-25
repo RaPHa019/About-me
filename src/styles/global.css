@@ -88,7 +88,7 @@ h2 { font-size: clamp(32px, 4.600vw, 72px); }
 .hero { inset: auto var(--gut) 36px; display: flex; align-items: end; justify-content: space-between; gap: 24px 48px; }
 /* In the scene his name is painted on the court; the heading stays for everyone who can't see it. */
 .ready .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.hero .lead { max-width: 19em; }
+.hero .lead { max-width: 23em; }
 .story:not(.ready, .flat) .hero h1 { font-size: 12vw; position: absolute; bottom: 40svh; }
 .pitch { left: max(var(--gut), (100vw - 1680px) / 2); top: 0; height: 100%; width: 41vw; max-width: 720px; display: grid; align-content: center; justify-items: start; gap: 22px; }
 .pitch h2 { font-size: clamp(40px, 5.400vw, 98px); margin-left: -.03em; }
@@ -97,7 +97,7 @@ h2 { font-size: clamp(32px, 4.600vw, 72px); }
 .pitch .actions { margin-top: 6px; }
 .still { display: none; }
 
-.ball { position: absolute; top: 0; left: 0; border-radius: 50%; touch-action: none; cursor: grab; visibility: hidden; }
+.ball { position: absolute; top: 0; left: 0; border-radius: 50%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; visibility: hidden; }
 .ball:active { cursor: grabbing; }
 .ready[data-at='0'] .ball { visibility: visible; }
 .ball span { position: absolute; left: calc(100% - 4px); top: 50%; translate: 0 -50%; white-space: nowrap; padding: 8px 14px; border-radius: 20px; background: var(--cream); color: var(--dark); font-weight: 700; font-size: 15px; line-height: 1.2; pointer-events: none; transition: opacity .3s; }
@@ -216,7 +216,7 @@ dt { color: var(--soft); font-weight: 600; }
   .pitch .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
   .board dl { grid-template-columns: 1fr 1fr; }
   .board dl > div { padding: 16px; }
-  .board dd { font-size: clamp(40px, 13.500vw, 100px); }
+  .board dd { font-size: clamp(32px, 10.800vw, 100px); }
   .about, .case-body { grid-template-columns: minmax(0, 1fr); }
   .about > img { aspect-ratio: 1; }
   .exp summary { grid-template-columns: 1fr 24px; padding: 20px 18px; }
@@ -225,6 +225,18 @@ dt { color: var(--soft); font-weight: 600; }
   .exp ul { grid-template-columns: 1fr; padding-inline: 18px; }
   .tools dl > div { grid-template-columns: 1fr; padding-inline: 0; }
   .contact .btn { padding-inline: 18px; }
+}
+/* A phone on its side: copy on the left, the scene on the right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage::after, [data-at='0'] .stage::after { opacity: 1; background: linear-gradient(90deg, #17123af2 8%, #17123acc 32%, #17123a00 58%); }
+  [data-theme='light'] .stage::after { background: linear-gradient(90deg, #f1eee4f2 8%, #f1eee4cc 32%, #f1eee400 58%); }
+  .story:not(.flat) .hero { inset: 68px auto 0 var(--gut); width: 38vw; display: grid; align-content: center; justify-content: stretch; gap: 16px; }
+  .story:not(.flat) .pitch { inset: 60px auto 0 var(--gut); width: 41vw; height: auto; align-content: center; gap: 12px; }
+  .story:not(.flat) .toy { position: static; translate: none; background: var(--glass); color: inherit; }
+  .hero .lead, .pitch .lead { font-size: 17px; }
+  .pitch h2 { font-size: min(5vw, 40px); }
+  .hero .btn, .pitch .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .score { left: 69%; }
 }
 @media (max-width: 480px) { .about dl { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
