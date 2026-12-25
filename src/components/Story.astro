@@ -67,6 +67,7 @@ const shots = projects.map(({ data: p }) => p.shots.slice(0, 3).map((s) => asset
       shots,
       day: root.dataset.theme === 'light',
       calm,
+      copyTop: () => story.querySelector<HTMLElement>('.hero')!.offsetTop,
       onScore(n) {
         if (!scoreEl) return;
         scoreEl.hidden = false;

@@ -15,6 +15,8 @@ export interface WorldOptions {
   day: boolean;
   calm: boolean;
   onScore(n: number): void;
+  /** Where the opening copy starts, in pixels from the top of the stage. */
+  copyTop(): number;
 }
 
 const MOODS = {
@@ -122,12 +124,35 @@ export async function createWorld(o: WorldOptions) {
       scene.add(court.group);
       resetBall();
     }
-    const narrow = W < 860;
+    // A phone on its side has no height to stack, so it keeps the side by side layout.
+    const side = H < 500 && W > H;
+    const narrow = W < 860 && !side;
     const heroW = tall ? 10.4 : 19.5;
     const pitch = tall ? 0.72 : 0.62;
-    const heroD = Math.max(heroW / (2 * TAN * camera.aspect), (tall ? 15 : 13) / (2 * TAN)) + (tall ? 2 : 3);
+    let heroD = Math.max(heroW / (2 * TAN * camera.aspect), (tall ? 15 : 13) / (2 * TAN)) + (tall ? 2 : 3);
     const look0 = new Vector3(0, tall ? 0.4 : 0.9, tall ? 0 : -0.2);
-    poses = [{ look: look0, eye: look0.clone().add(new Vector3(0, Math.sin(pitch) * heroD, Math.cos(pitch) * heroD)), sx: 0, sy: narrow ? 0.02 : -0.005 }];
+    const heroEye = () => look0.clone().add(new Vector3(0, Math.sin(pitch) * heroD, Math.cos(pitch) * heroD));
+    let heroY = -0.005;
+    if (narrow) {
+      // The court fits between the top bar and the copy: step back until it does, then centre it there.
+      const top = 64 / H;
+      const bottom = (o.copyTop() - 8) / H;
+      camera.clearViewOffset();
+      const down = (y: number, z: number) => (1 - new Vector3(0, y, z).project(camera).y) / 2;
+      let a = 0;
+      let b = 0;
+      for (let i = 0; i < 40; i++) {
+        camera.position.copy(heroEye());
+        camera.lookAt(look0);
+        camera.updateMatrixWorld();
+        a = down(5.4, court.hoop.z - 0.78);
+        b = down(-0.7, tall ? 6.5 : 5.8);
+        if (b - a <= bottom - top) break;
+        heroD *= 1.03;
+      }
+      heroY = (top + bottom - a - b) / 2;
+    }
+    poses = [{ look: look0, eye: heroEye(), sx: side ? 0.19 : 0, sy: heroY }];
     // The phone takes a fixed share of the height; the copy gets the rest.
     const dist = 8.200 / (narrow ? 0.54 : 0.74) / (2 * TAN);
     const swing = [-0.26, 0.24, -0.24];
@@ -186,16 +211,17 @@ export async function createWorld(o: WorldOptions) {
     court.ball.rotation.set(0.4, 0.3, 0.2);
   }
   resetBall();
-  const perfect = () => {
+  const perfect = (from = court.rest.z) => {
     const apex = court.hoop.y + 2.4;
     const vy = Math.sqrt(2 * G * (apex - court.rest.y));
     const time = vy / G + Math.sqrt((2 * (apex - court.hoop.y)) / G);
-    return new Vector3(0, vy, (court.hoop.z - court.rest.z) / time);
+    return new Vector3(0, vy, (court.hoop.z - from) / time);
   };
   const aimed = () => {
-    const v = perfect();
-    if (!pull) return v;
+    if (!pull) return perfect();
     let p = Math.min(1.500, pull.dy / (H * 0.17));
+    // The pull also moves the ball back, so the throw starts from there.
+    const v = perfect(court.rest.z + Math.min(1, p) * 0.5);
     // A little help near the right strength, so it feels fair.
     if (Math.abs(p - 1) < 0.14) p = 1 + (p - 1) * 0.3;
     let side = -pull.dx / (H * 0.17);
