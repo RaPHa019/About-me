@@ -23,9 +23,10 @@ npm run check    # type-check .astro and content
 
 ## Design
 
-- The home page is one flight over a city, drawn with [three.js](https://threejs.org) (`src/scene/`). `world.ts` owns the camera, light and ball; `venues.ts` the four places; `city.ts` the city; `kit.ts` the phone and small parts.
+- The home page is one flight over a city, drawn with [three.js](https://threejs.org) (`src/scene/`). `world.ts` owns the camera, light and ball; `venues.ts` the four places; `city.ts` the city, at real scale; `sky.ts` the sky and haze; `kit.ts` the phone, surfaces and small parts; `lens.ts` the glow and film curve.
+- Surface scans in `public/tex/` are from [Poly Haven](https://polyhaven.com), CC0. `public/img/city.webp` is a still from the scene.
 - The page's scroll says where the camera is (`src/components/Story.astro`). The copy is plain HTML on top. Without WebGL or JavaScript it becomes a page of screenshots (`.story.flat`).
-- A fourth project needs its own place in `venues.ts` and a position in `at` (`world.ts`).
+- A fourth project needs its own place in `venues.ts` and a position in `at` (`world.ts`), and a roof in `ROOFS` so the city puts a building under it.
 - The switch in the top bar turns day into night, in the scene and on the page.
 - Nothing is drawn while the scene is off screen or the tab is hidden. With "reduce motion" on, the camera cuts instead of flying.
 - `public/og.jpg` (1200×630) is the preview image on LinkedIn and chat apps. Redo it when the first screen changes.

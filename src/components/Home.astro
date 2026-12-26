@@ -62,10 +62,7 @@ const experience = await getExperience();
   </section>
 
   <section id="contact" class="contact">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="7" aria-hidden="true">
-      <path d="M40 40h1520v820H40zM800 40v820M40 290h300v320H40M1560 290h-300v320h300M340 330a120 120 0 0 1 0 240M1260 330a120 120 0 0 0 0 240M40 110h150a340 340 0 0 1 0 680H40M1560 110h-150a340 340 0 0 0 0 680h150" />
-      <circle cx="800" cy="450" r="130" />
-    </svg>
+    <img class="contact-city" src={asset('img/city.webp')} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
     <p class="lead">{c.contactHello}</p>
     <h2>{c.sections.contact}</h2>
     <p>{c.contactBlurb}</p>

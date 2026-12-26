@@ -12,7 +12,7 @@ const projects = await getProjects(lang);
 const shots = projects.map(({ data: p }) => p.shots.slice(0, 3).map((s) => asset(s.src)));
 ---
 
-<section class="story flat" data-story data-shots={JSON.stringify(shots)} data-words={SITE.name}>
+<section class="story flat" data-story data-shots={JSON.stringify(shots)} data-words={SITE.name} data-scans={asset('tex/')}>
   <div class="stage">
     <canvas data-canvas aria-hidden="true"></canvas>
 
@@ -65,8 +65,10 @@ const shots = projects.map(({ data: p }) => p.shots.slice(0, 3).map((s) => asset
       handle: ball,
       words: (story.dataset.words ?? '').split(' '),
       shots,
+      scans: story.dataset.scans ?? '',
       day: root.dataset.theme === 'light',
       calm,
+      copyTop: () => story.querySelector<HTMLElement>('.hero')!.offsetTop,
       onScore(n) {
         if (!scoreEl) return;
         scoreEl.hidden = false;
